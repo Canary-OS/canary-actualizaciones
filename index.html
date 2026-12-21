@@ -14,8 +14,10 @@ header img.logo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 34
 h1{margin:14px 0 4px;font-size:clamp(2rem,6vw,3.4rem)}h1 .os{color:var(--amarillo)}
 .sub{color:var(--suave);margin:0 0 20px}
 nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px}
-nav button{border:2px solid var(--amarillo);background:transparent;color:#fff;padding:11px 18px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
+nav button{border:2px solid var(--amarillo);background:transparent;color:#fff;padding:9px 18px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
 nav button.activo{background:var(--amarillo);color:#06265c}
+nav button .icono{width:30px;height:30px;border-radius:50%;flex:none;display:block}
+nav button img.icono{border-radius:9px}
 main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
 .actual{background:linear-gradient(90deg,var(--amarillo),#ffe766);color:#06265c;border-radius:18px;padding:18px 20px;margin-bottom:22px;font-weight:700}
 .actual small{display:block;font-weight:600;margin-top:4px}
@@ -35,17 +37,16 @@ footer b{color:var(--amarillo)}
 <h1>Canary<span class="os">OS</span></h1>
 <p class="sub">Actualizaciones del sistema operativo y del navegador 💙💛</p>
 <nav>
-<button data-tab="canaryos" class="activo">🖥️ CanaryOS Lite</button>
-<button data-tab="windows">🪟 Navegador Windows</button>
-<button data-tab="android">📱 Navegador Android</button>
+<button data-tab="canaryos" class="activo"><svg class="icono" viewBox="0 0 100 100" role="img" aria-label="Islas Canarias"><circle cx="50" cy="50" r="47" fill="#073b8f" stroke="#ffd400" stroke-width="5"/><g fill="#ffd400"><path d="M14 66l9-5 6 8-4 9-9-3z"/><path d="M24 34l11-7 7 10-6 11-11-4z"/><path d="M36 61l13-5 6 10-8 8-12-4z"/><path d="M50 42l19-8 10 13-11 11-18-5z"/><path d="M68 66l15-6 8 11-9 10-15-5z"/><path d="M83 42l11-6 6 10-6 12-11-5z"/><path d="M88 24l10-3 3 9-8 6-7-5z"/></g></svg>CanaryOS Lite</button>
+<button data-tab="windows"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Windows</button>
+<button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
 </nav>
 </header>
 <main id="contenido"></main>
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{actual:"0.9.0",nota:"Fondo Navidad en cualquier monitor y comprobación de actualizaciones que se repara sola.",versiones:[
-["0.9.0","21 dic 2026",["❌ Error: fondo de pantalla negro en vez de la imagen Navidad","✅ Arreglado: el fondo se pone en todos los monitores, se llamen como se llamen (Virtual1, eDP-1, HDMI-A-1…)","❌ Error: CanaryOS Update se quedaba en «Reintentando la comprobación…»","✅ Arreglado: el DNS se repara solo antes de comprobar y la comprobación ya no se queda colgada"]],
+canaryos:{actual:"0.8.9",nota:"Administrador de tareas completo, navegador grande y fondo Navidad también al entrar.",versiones:[
 ["0.8.9","21 dic 2026",["Administrador de tareas completo: CPU, memoria, disco, Ethernet y GPU","Navegador grande que pinta bien, también en máquina virtual","Menos consumo de CPU y multihilo 2–4 núcleos","Punto de restauración antes de descargar cada actualización","Cartel de error / reparado dentro del sistema","Fondo Navidad 2026/2027 también al iniciar sesión"]],
 ["0.8.8","21 dic 2026",["Clic derecho en Inicio con ventana flotante estilo Windows","Inicio limpio con solo 7 programas","Fondo Navidad 2026/2027","Multihilo: usa 2–4 núcleos en vez de 1"]],
 ["0.8.7","21 dic 2026",["Canary Navegador Electron, igual que en Windows","Firefox incluido mientras tanto","JavaScript activo de fábrica: Google, YouTube y Jellyfin cargan","Actualización que descarga de verdad, con progreso visible"]],
