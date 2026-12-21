@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canary — Actualizaciones</title>
+<meta name="description" content="Todas las actualizaciones de CanaryOS Lite, Canary Navegador para Windows y Canary Navegador para Android.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--azul:#073b8f;--azul2:#0a5fd7;--amarillo:#ffd400;--fondo:#041c46;--tarjeta:#0a2f6e;--texto:#fff;--suave:#cfe2ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#021233,var(--fondo) 45%,#0a4db3);color:var(--texto)}
+header{text-align:center;padding:44px 18px 26px;background:linear-gradient(rgba(2,18,51,.72),rgba(2,18,51,.88)),url('fondo-navidad.jpg') center/cover}
+header img.logo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+h1{margin:14px 0 4px;font-size:clamp(2rem,6vw,3.4rem)}h1 .os{color:var(--amarillo)}
+.sub{color:var(--suave);margin:0 0 20px}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px}
+nav button{border:2px solid var(--amarillo);background:transparent;color:#fff;padding:11px 18px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
+nav button.activo{background:var(--amarillo);color:#06265c}
+main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
+.actual{background:linear-gradient(90deg,var(--amarillo),#ffe766);color:#06265c;border-radius:18px;padding:18px 20px;margin-bottom:22px;font-weight:700}
+.actual small{display:block;font-weight:600;margin-top:4px}
+.version{background:rgba(10,47,110,.88);border:1px solid rgba(255,212,0,.35);border-left:8px solid var(--amarillo);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.version h2{margin:0 0 4px;font-size:1.45rem}.version h2 span{color:var(--amarillo)}
+.fecha{color:var(--suave);font-size:.92rem;margin-bottom:10px}
+.version ul{margin:0;padding-left:20px;line-height:1.55}
+footer{text-align:center;color:var(--suave);padding:26px 16px 40px}
+footer b{color:var(--amarillo)}
+.oculto{display:none}
+@media(max-width:560px){.version{padding:15px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="logo.png" alt="Logo Canary">
+<h1>Canary<span class="os">OS</span></h1>
+<p class="sub">Actualizaciones del sistema operativo y del navegador 💙💛</p>
+<nav>
+<button data-tab="canaryos" class="activo">🖥️ CanaryOS Lite</button>
+<button data-tab="windows">🪟 Navegador Windows</button>
+<button data-tab="android">📱 Navegador Android</button>
+</nav>
+</header>
+<main id="contenido"></main>
+<footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
+<script>
+const DATOS={
+canaryos:{actual:"0.8.9",nota:"Navegador que pinta, fondo Navidad al entrar, punto de restauración e instalación y actualización verificadas.",versiones:[
+["0.8.9","21 dic 2026",["Administrador de tareas completo: CPU, memoria, disco, Ethernet y GPU","Navegador grande que pinta bien, también en máquina virtual","Menos consumo de CPU y multihilo 2–4 núcleos","Punto de restauración antes de descargar cada actualización","Cartel de error / reparado dentro del sistema","Fondo Navidad 2026/2027 también al iniciar sesión"]],
+["0.8.8","21 dic 2026",["Clic derecho en Inicio con ventana flotante estilo Windows","Inicio limpio con solo 7 programas","Fondo Navidad 2026/2027","Multihilo: usa 2–4 núcleos en vez de 1"]],
+["0.8.7","21 dic 2026",["Canary Navegador Electron, igual que en Windows","Firefox incluido mientras tanto","JavaScript activo de fábrica: Google, YouTube y Jellyfin cargan","Actualización que descarga de verdad, con progreso visible"]],
+["0.8.6","21 dic 2026",["Barra derecha estilo Windows: flecha, ESP, red, volumen, hora y fecha","Sonido y volumen funcionando","Bloqueador de anuncios en vídeos","Antivirus solo con fecha y hora, sin letras técnicas","Actualización automática sin formatear"]],
+["0.8.5","21 dic 2026",["Versión real visible en Update","Zona derecha de la barra en sistemas ya instalados","HTTPS con hora sincronizada y certificados"]],
+["0.8.4","20 dic 2026",["Musiquita de inicio original estilo XP","Canary Reproductor de vídeo y música","Antivirus con análisis de disco entero","Liberar memoria","Incógnito y panel de Descargas como Edge"]],
+["0.8.3","20 dic 2026",["Menú Inicio entero estilo Windows 7","Nuevo logotipo ola azul y amarilla","«Este equipo» con barras de espacio","Arranque más rápido, sin letras blancas"]],
+["0.8.2","20 dic 2026",["Logotipo al arrancar el sistema instalado","Antivirus corregido","Publicada en GitHub"]],
+["0.8.1","19–20 dic 2026",["GRUB corregido: el sistema instalado arranca","Rendimiento con gráficas","Papelera que restaura"]],
+["0.7","19 dic 2026",["Canary Antivirus sobre ClamAV","Escritorio limpio y fondo propio","Barra clara estilo Aero"]],
+["0.6","19 dic 2026",["Canary Navegador propio","Administrador de tareas estilo Windows","Logo orbe canario y actualizaciones desde GitHub"]],
+["0.5","19 dic 2026",["Aviso automático de actualizaciones","Manifiesto con SHA256"]],
+["0.4","19 dic 2026",["Arranque directo con logo visible"]],
+["0.3","19 dic 2026",["Botón Instalar e instalador gráfico propio"]],
+["0.2","19 dic 2026",["Interfaz pulida, botón Apagar","CanaryOS Update gráfico"]],
+["0.1","19 dic 2026",["Primera versión: Debian 13 + XFCE ligero tipo Windows 7","Azul y amarillo canario"]]
+]},
+windows:{actual:"1.4.7",nota:"Instalador como programa normal y ventana grande recordada al cerrar y abrir.",versiones:[
+["1.4.7","21 dic 2026",["Instalador gráfico con imagen, Siguiente, términos y barra de progreso","Recuerda ventana maximizada / pantalla completa"]],
+["1.4.6","21 dic 2026",["Logo nuevo transparente también en el Escritorio","Caché de iconos refrescada"]],
+["1.4.5","20 dic 2026",["Google como buscador, fuera DuckDuckGo","Logo sin esquinas blancas"]],
+["1.4.4","20 dic 2026",["Actualización automática más robusta","Una sola estrella; favoritos en Configuración","Barra de inicio vacía: «Buscar o escribir dirección web»"]],
+["1.4.3","20 dic 2026",["Actualización sin entrar en GitHub","Panel y menú de Descargas flotantes como Edge"]],
+["1.4.2","20 dic 2026",["Aviso flotante de actualización encima del logotipo","Bloqueador de anuncios de YouTube","Tema oscuro tipo Chrome"]],
+["1.4.1","20 dic 2026",["Actualización silenciosa sin ventana negra","Paneles flotantes sin empujar la página"]],
+["1.4.0","20 dic 2026",["Incógnito real","Panel de Descargas compacto estilo Edge"]],
+["1.3.1","20 dic 2026",["Instalador corregido","Dominios directos y actualización automática"]],
+["1.3.0","20 dic 2026",["Botón de actualizar en Configuración"]],
+["1.2.0","20 dic 2026",["Logo nuevo ola canaria","Historial sin barra azul y pestañas arrastrables"]],
+["1.1.0","20 dic 2026",["Borrar historial, descargas y configuración","Separar pestañas y bloqueador de anuncios"]],
+["1.0.1","20 dic 2026",["Panel de historial ya no queda tapado"]]
+]},
+android:{actual:"1.0.7",nota:"Música en segundo plano, pestañas que se cierran al cerrar la app y YouTube ajustado en horizontal.",versiones:[
+["1.0.7","21 dic 2026",["Música en segundo plano con control en la notificación","Las pestañas se cierran al cerrar la app","YouTube ajustado a la pantalla en horizontal"]],
+["1.0.6","21 dic 2026",["Barra compacta en horizontal, página a ancho completo"]],
+["1.0.5","21 dic 2026",["Pestañas múltiples: abrir, cambiar y cerrar","Botón con el número de pestañas"]],
+["1.0.4","21 dic 2026",["Logo grande en el instalador y al abrir la app"]],
+["1.0.3","21 dic 2026",["Arreglado el cierre al abrir","Botón ⬆ de actualizar visible y aviso cuando hay versión nueva"]],
+["1.0.2","21 dic 2026",["YouTube a pantalla completa girando solo a horizontal","Actualización automática desde GitHub"]],
+["1.0.1","21 dic 2026",["Versión intermedia del ajuste de pantalla completa"]],
+["1.0.0","21 dic 2026",["Primera versión para Android, ligera con WebView Chromium","Google, favoritos con estrella, historial, descargas e incógnito","Bloqueador de anuncios y JavaScript activo de fábrica"]]
+]}};
+const main=document.getElementById('contenido');
+function pintar(clave){
+ const d=DATOS[clave];
+ main.innerHTML='<div class="actual">✅ Versión actual: '+d.actual+'<small>'+d.nota+'</small></div>'+
+ d.versiones.map(v=>'<section class="version"><h2>Versión <span>'+v[0]+'</span></h2><div class="fecha">'+v[1]+'</div><ul>'+v[2].map(c=>'<li>'+c+'</li>').join('')+'</ul></section>').join('');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('activo',b.dataset.tab===clave));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>pintar(b.dataset.tab)));
+pintar('canaryos');
+</script>
+</body>
+</html>
