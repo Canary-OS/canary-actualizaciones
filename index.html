@@ -13,7 +13,9 @@ header{text-align:center;padding:44px 18px 26px;background:linear-gradient(rgba(
 header img.logo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 h1{margin:14px 0 4px;font-size:clamp(2rem,6vw,3.4rem)}h1 .os{color:var(--amarillo)}
 .sub{color:var(--suave);margin:0 0 20px}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 14px}
+#hamburguesa{border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;width:52px;height:44px;border-radius:12px;font-size:1.4rem;cursor:pointer}
+nav{display:none;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px;background:rgba(2,18,51,.55);border-top:2px solid var(--amarillo);border-bottom:2px solid var(--amarillo);margin-top:14px}
+nav.abierto{display:flex}
 nav button{border:2px solid var(--amarillo);background:transparent;color:#fff;padding:9px 18px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
 nav button.activo{background:var(--amarillo);color:#06265c}
 nav button .icono{width:30px;height:30px;border-radius:50%;flex:none;display:block}
@@ -43,15 +45,17 @@ footer b{color:var(--amarillo)}
 <img class="logo" src="logo.png" alt="Logo Canary">
 <h1>Canary<span class="os">OS</span></h1>
 <p class="sub">Actualizaciones del sistema operativo y del navegador 💙💛</p>
-<nav>
+<button id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<nav id="barra-menu">
 <button data-tab="canaryos" class="activo"><svg class="icono" viewBox="0 0 100 100" role="img" aria-label="Islas Canarias"><circle cx="50" cy="50" r="47" fill="#073b8f" stroke="#ffd400" stroke-width="5"/><g fill="#ffd400"><path d="M14 66l9-5 6 8-4 9-9-3z"/><path d="M24 34l11-7 7 10-6 11-11-4z"/><path d="M36 61l13-5 6 10-8 8-12-4z"/><path d="M50 42l19-8 10 13-11 11-18-5z"/><path d="M68 66l15-6 8 11-9 10-15-5z"/><path d="M83 42l11-6 6 10-6 12-11-5z"/><path d="M88 24l10-3 3 9-8 6-7-5z"/></g></svg>CanaryOS Lite</button>
 <button data-tab="windows"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Windows</button>
 <button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
+<button data-tab="linux"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Linux</button>
 </nav>
 <button id="musica" type="button" aria-pressed="true">🔇 Música de Navidad: ocultar</button>
 <div id="reproductor">
-<p class="ayuda">🎄 Pulsa el botón ▶ grande dentro del vídeo para que suene</p>
-<div class="marco"><iframe src="https://www.youtube.com/embed/K3warxmm1H4?controls=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=K3warxmm1H4" title="Música de Navidad en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="ayuda">🎄 Pulsa el reproductor y la música empieza</p>
+<div class="marco"><button id="play-musica" type="button" style="width:100%;height:100%;border:0;border-radius:14px;background:linear-gradient(rgba(2,18,51,.35),rgba(2,18,51,.75)),url('fondo-navidad.jpg') center/cover;color:#fff;font-size:4rem;cursor:pointer" aria-label="Reproducir música de Navidad">▶</button></div>
 <p><a href="https://www.youtube.com/watch?v=K3warxmm1H4" target="_blank" rel="noopener">Si no suena aquí, abrir en YouTube</a></p>
 </div>
 </header>
@@ -59,7 +63,8 @@ footer b{color:var(--amarillo)}
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{actual:"0.9.5",nota:"Tienda alegre con periquito y navegador que se actualiza solo, sin esperar al sistema.",versiones:[
+canaryos:{actual:"0.9.6",nota:"Update rapido, periquito real y navegador Linux 1.0.0 en su propio repo.",versiones:[
+["0.9.6","22 dic 2026",["⚡ Update salta rapido sin tardar","🦜 Tienda con periquito real del fondo Navidad","📁 Carpeta de descargas abre de verdad","🥷 Bloqueador YouTube ninja sin anuncios ni deteccion","🌐 Navegador Linux 1.0.0 en repo canaryos-navegador-linux"]],
 ["0.9.5","22 dic 2026",["🦜 Tienda alegre estilo canario con periquito","🧹 Inicio solo con apps de CanaryOS y las instaladas desde la Tienda","🖥️ Este equipo estilo Windows, ventanas centradas","🎵 Reproductor más compacto y colorido, volumen al 100 % de fábrica","🌐 Navegador 1.4.9: tema claro de fábrica u oscuro, descargas claras, YouTube sin retraso y actualización separada de CanaryOS"]],
 ["0.9.4","22 dic 2026",["🛍️ Nuevo: icono bolsa amarilla para Canary Tienda, el del cartel","⚡ Nuevo: Opciones de energía estilo Windows: planes Equilibrado, Economizador y Alto rendimiento","🌙 Apagar pantalla y suspensión en Nunca o con tiempos; de fábrica Nunca"]],
 ["0.9.3","22 dic 2026",["❌ Error: el navegador no abría tras actualizar, faltaba libffmpeg.so","✅ Arreglo: librerías completas del navegador legibles por el usuario en el paquete y en la ISO","❌ Error: Canary Tienda no abría","✅ Arreglo: Tienda reparada y probada"]],
@@ -83,7 +88,8 @@ canaryos:{actual:"0.9.5",nota:"Tienda alegre con periquito y navegador que se ac
 ["0.2","19 dic 2026",["Interfaz pulida, botón Apagar","CanaryOS Update gráfico"]],
 ["0.1","19 dic 2026",["Primera versión: Debian 13 + XFCE ligero tipo Windows 7","Azul y amarillo canario"]]
 ]},
-windows:{actual:"1.4.8",nota:"Pantalla completa de verdad: la barra de arriba se oculta sobre el vídeo.",versiones:[
+windows:{actual:"1.4.9",nota:"Windows en su repo canary-navegador; nunca ofrece el paquete Linux.",versiones:[
+["1.4.9","22 dic 2026",["🥷 Bloqueador YouTube ninja sin anuncios ni deteccion","📁 Carpeta de descargas abre de verdad","🚫 No ofrece actualizaciones Linux: solo instalador Windows"]],
 ["1.4.8","21 dic 2026",["❌ Error: en pantalla grande la barra de arriba no se ocultaba sobre YouTube","✅ Arreglo: en pantalla completa (vídeo o F11) la barra se oculta; reaparece al mover el ratón arriba y Esc sale"]],
 ["1.4.7","21 dic 2026",["Instalador gráfico con imagen, Siguiente, términos y barra de progreso","Recuerda ventana maximizada / pantalla completa"]],
 ["1.4.6","21 dic 2026",["Logo nuevo transparente también en el Escritorio","Caché de iconos refrescada"]],
@@ -109,6 +115,9 @@ android:{actual:"1.0.8",nota:"Parche: música de YouTube en segundo plano reforz
 ["1.0.2","21 dic 2026",["YouTube a pantalla completa girando solo a horizontal","Actualización automática desde GitHub"]],
 ["1.0.1","21 dic 2026",["Versión intermedia del ajuste de pantalla completa"]],
 ["1.0.0","21 dic 2026",["Primera versión para Android, ligera con WebView Chromium","Google, favoritos con estrella, historial, descargas e incógnito","Bloqueador de anuncios y JavaScript activo de fábrica"]]
+]},
+linux:{actual:"1.0.0",nota:"Navegador Linux en su repo canaryos-navegador-linux, separado de CanaryOS y de Windows.",versiones:[
+["1.0.0","22 dic 2026",["🌐 Primera version Linux con los mismos ajustes","🥷 Bloqueador YouTube ninja","📁 Carpeta de descargas abre de verdad (Thunar)","🔄 Se actualiza solo desde canaryos-navegador-linux, sin esperar a CanaryOS"]]
 ]}};
 const main=document.getElementById('contenido');
 function pintar(clave){
@@ -140,6 +149,20 @@ function alternarMusica(){
 }
 botonMusica.classList.add('activo');
 botonMusica.addEventListener('click',alternarMusica);
+// La musica empieza al pulsar el reproductor (autoplay tras el clic).
+document.addEventListener('click',e=>{
+ if(e.target.id==='play-musica'){
+  e.target.outerHTML='<iframe src="https://www.youtube.com/embed/K3warxmm1H4?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=K3warxmm1H4" title="Música de Navidad en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ }
+});
+// Menu hamburguesa: despliega la barra horizontal de pestañas.
+const hamburguesa=document.getElementById('hamburguesa');
+const barraMenu=document.getElementById('barra-menu');
+hamburguesa.addEventListener('click',()=>{
+ const abierto=barraMenu.classList.toggle('abierto');
+ hamburguesa.setAttribute('aria-expanded',abierto);
+ hamburguesa.textContent=abierto?'✕':'☰';
+});
 </script>
 
 <section id="buzon" style="max-width:900px;margin:24px auto;padding:20px;background:rgba(255,255,255,.92);border:3px solid #f7c948;border-radius:16px;color:#10243e;text-align:center">
