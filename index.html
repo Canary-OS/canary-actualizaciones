@@ -20,8 +20,11 @@ nav button .icono{width:30px;height:30px;border-radius:50%;flex:none;display:blo
 nav button img.icono{border-radius:9px}
 #musica{margin-top:16px;border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;padding:10px 20px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
 #musica.activo{background:var(--amarillo);color:#06265c}
-#reproductor{max-width:480px;margin:16px auto 0;aspect-ratio:16/9}
-#reproductor iframe{width:100%;height:100%;border:0;border-radius:14px}
+#reproductor{max-width:560px;margin:16px auto 0}
+#reproductor .marco{aspect-ratio:16/9}
+#reproductor iframe{width:100%;height:100%;border:0;border-radius:14px;background:#000}
+#reproductor .ayuda{margin:10px 0 4px;font-weight:800;color:var(--amarillo)}
+#reproductor a{color:#fff;font-weight:700}
 main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
 .actual{background:linear-gradient(90deg,var(--amarillo),#ffe766);color:#06265c;border-radius:18px;padding:18px 20px;margin-bottom:22px;font-weight:700}
 .actual small{display:block;font-weight:600;margin-top:4px}
@@ -45,14 +48,19 @@ footer b{color:var(--amarillo)}
 <button data-tab="windows"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Windows</button>
 <button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
 </nav>
-<button id="musica" type="button" aria-pressed="false">🎄 Música de Navidad: encender</button>
-<div id="reproductor" class="oculto"></div>
+<button id="musica" type="button" aria-pressed="true">🔇 Música de Navidad: ocultar</button>
+<div id="reproductor">
+<p class="ayuda">🎄 Pulsa el botón ▶ grande dentro del vídeo para que suene</p>
+<div class="marco"><iframe src="https://www.youtube.com/embed/K3warxmm1H4?controls=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=K3warxmm1H4" title="Música de Navidad en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p><a href="https://www.youtube.com/watch?v=K3warxmm1H4" target="_blank" rel="noopener">Si no suena aquí, abrir en YouTube</a></p>
+</div>
 </header>
 <main id="contenido"></main>
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{actual:"0.9.0",nota:"Fondo Navidad en todos los monitores, actualización que se autorrepara y reproductor en una sola ventana.",versiones:[
+canaryos:{actual:"0.9.1",nota:"Reproductor mejorado, clic derecho, sonido y volumen en su pantalla, navegador 1.4.8, Update sin terminal, 2+ pantallas y Canary Tienda.",versiones:[
+["0.9.1","22 dic 2026",["❌ Error: reproductor justo","✅ Arreglo: aleatorio, repetir, saltos de 10s y teclas","❌ Error: en el navegador no se podía hacer clic derecho","✅ Arreglo: menú de clic derecho en página y barra","❌ Error: fallo de sonido en PC real y volumen en la otra pantalla","✅ Arreglo: salida interna desmuteada y volumen en la pantalla principal","❌ Error: WhatsApp Web rechazaba el navegador y la barra tapaba el vídeo","✅ Arreglo: navegador 1.4.8 como Chrome moderno y barra oculta en pantalla completa","❌ Error: Update fallaba en live sin escribir un comando en terminal","✅ Arreglo: registro escribible siempre, sin terminal","❌ Error: con 2 pantallas cada cosa salía en una distinta","✅ Arreglo: barra, fondo, volumen y ventanas en la principal","🛍️ Nuevo: Canary Tienda con apps gratuitas de Debian para instalar y desinstalar"]],
 ["0.9.0","22 dic 2026",["❌ Error: fondo negro en vez de la imagen en algunos monitores","✅ Arreglo: fondo Navidad aplicado a todos los monitores","❌ Error: CanaryOS Update se quedaba en «Reintentando la comprobación» en la máquina virtual","✅ Arreglo: DNS autorreparable antes de reintentar y detalle del error visible","❌ Error: el navegador avisaba de que la instalación automática es para Windows","✅ Arreglo: dentro de CanaryOS el navegador se actualiza con CanaryOS Update","❌ Error: el reproductor abría dos ventanas","✅ Arreglo: una sola ventana, la principal con la música"]],
 ["0.8.9","21 dic 2026",["Administrador de tareas completo: CPU, memoria, disco, Ethernet y GPU","Navegador grande que pinta bien, también en máquina virtual","Menos consumo de CPU y multihilo 2–4 núcleos","Punto de restauración antes de descargar cada actualización","Cartel de error / reparado dentro del sistema","Fondo Navidad 2026/2027 también al iniciar sesión"]],
 ["0.8.8","21 dic 2026",["Clic derecho en Inicio con ventana flotante estilo Windows","Inicio limpio con solo 7 programas","Fondo Navidad 2026/2027","Multihilo: usa 2–4 núcleos en vez de 1"]],
@@ -108,28 +116,33 @@ function pintar(clave){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>pintar(b.dataset.tab)));
 pintar('canaryos');
-// Música de Navidad: reproductor oficial de YouTube incrustado, solo al pulsar (sin autoplay).
+// Música de Navidad: reproductor oficial visible y listo. Sin autoplay con
+// sonido (los navegadores lo bloquean): Sergio pulsa el ▶ dentro del vídeo.
 const botonMusica=document.getElementById('musica');
 const reproductor=document.getElementById('reproductor');
+const HTML_REPRODUCTOR=reproductor.innerHTML;
 function alternarMusica(){
- if(reproductor.firstChild){
+ if(reproductor.innerHTML.trim()){
   reproductor.innerHTML='';
   reproductor.classList.add('oculto');
-  botonMusica.textContent='🎄 Música de Navidad: encender';
+  botonMusica.textContent='🎄 Música de Navidad: mostrar';
   botonMusica.classList.remove('activo');botonMusica.setAttribute('aria-pressed','false');
  }else{
-  const iframe=document.createElement('iframe');
-  iframe.src='https://www.youtube-nocookie.com/embed/K3warxmm1H4?autoplay=1&loop=1&playlist=K3warxmm1H4&rel=0';
-  iframe.title='Música de Navidad en YouTube';
-  iframe.allow='autoplay; encrypted-media; picture-in-picture';
-  iframe.allowFullscreen=true;
-  reproductor.appendChild(iframe);
+  reproductor.innerHTML=HTML_REPRODUCTOR;
   reproductor.classList.remove('oculto');
-  botonMusica.textContent='🔇 Música de Navidad: apagar';
+  botonMusica.textContent='🔇 Música de Navidad: ocultar';
   botonMusica.classList.add('activo');botonMusica.setAttribute('aria-pressed','true');
  }
 }
+botonMusica.classList.add('activo');
 botonMusica.addEventListener('click',alternarMusica);
 </script>
+
+<section id="buzon" style="max-width:900px;margin:24px auto;padding:20px;background:rgba(255,255,255,.92);border:3px solid #f7c948;border-radius:16px;color:#10243e;text-align:center">
+<h2>📬 Buzón de sugerencias, problemas y dudas</h2>
+<p>¿Una idea para CanaryOS o el navegador? ¿Algo falla? ¿Una duda? Escríbelo aquí y Sergio lo verá:</p>
+<p><a href="https://github.com/Canary-OS/canary-actualizaciones/issues/new" target="_blank" rel="noopener" style="display:inline-block;background:#0b3d91;color:#fff;padding:12px 22px;border-radius:999px;font-weight:bold;text-decoration:none">✍️ Dejar sugerencia / problema / duda</a></p>
+<p><a href="https://github.com/Canary-OS/canary-actualizaciones/issues" target="_blank" rel="noopener">Ver el buzón (sugerencias ya dejadas)</a></p>
+</section>
 </body>
 </html>
