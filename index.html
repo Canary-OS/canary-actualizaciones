@@ -20,6 +20,8 @@ nav button .icono{width:30px;height:30px;border-radius:50%;flex:none;display:blo
 nav button img.icono{border-radius:9px}
 #musica{margin-top:16px;border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;padding:10px 20px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
 #musica.activo{background:var(--amarillo);color:#06265c}
+#reproductor{max-width:480px;margin:16px auto 0;aspect-ratio:16/9}
+#reproductor iframe{width:100%;height:100%;border:0;border-radius:14px}
 main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
 .actual{background:linear-gradient(90deg,var(--amarillo),#ffe766);color:#06265c;border-radius:18px;padding:18px 20px;margin-bottom:22px;font-weight:700}
 .actual small{display:block;font-weight:600;margin-top:4px}
@@ -44,6 +46,7 @@ footer b{color:var(--amarillo)}
 <button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
 </nav>
 <button id="musica" type="button" aria-pressed="false">🎄 Música de Navidad: encender</button>
+<div id="reproductor" class="oculto"></div>
 </header>
 <main id="contenido"></main>
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
@@ -105,50 +108,23 @@ function pintar(clave){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>pintar(b.dataset.tab)));
 pintar('canaryos');
-// Música navideña original generada con WebAudio (sin archivos externos ni autoplay).
+// Música de Navidad: reproductor oficial de YouTube incrustado, solo al pulsar (sin autoplay).
 const botonMusica=document.getElementById('musica');
-let audio=null,ganancia=null,temporizador=null,siguienteNota=0,indice=0;
-// Melodía propia en Do mayor: [frecuencia, duración en tiempos]. 0 = silencio.
-const MELODIA=[[523.25,1],[659.25,1],[783.99,1],[659.25,1],[880,1.5],[783.99,.5],[659.25,1],[587.33,1],
-[523.25,1],[659.25,1],[698.46,1],[587.33,1],[659.25,2],[0,1],[783.99,1],
-[880,1],[783.99,1],[659.25,1],[783.99,1],[1046.5,1.5],[880,.5],[783.99,1],[659.25,1],
-[698.46,1],[587.33,1],[523.25,1],[587.33,1],[659.25,2],[0,2]];
-const BAJO=[130.81,196,174.61,196,130.81,196,174.61,196];
-function campana(frecuencia,cuando,duracion,volumen){
- const osc=audio.createOscillator(),armonico=audio.createOscillator(),envolvente=audio.createGain(),gananciaArmonico=audio.createGain();
- osc.type='sine';osc.frequency.value=frecuencia;
- armonico.type='sine';armonico.frequency.value=frecuencia*3;
- gananciaArmonico.gain.value=.18;
- envolvente.gain.setValueAtTime(0,cuando);
- envolvente.gain.linearRampToValueAtTime(volumen,cuando+.015);
- envolvente.gain.exponentialRampToValueAtTime(.0001,cuando+Math.max(duracion,.55));
- osc.connect(envolvente);armonico.connect(gananciaArmonico);gananciaArmonico.connect(envolvente);envolvente.connect(ganancia);
- osc.start(cuando);armonico.start(cuando);osc.stop(cuando+duracion+.1);armonico.stop(cuando+duracion+.1);
-}
-function programar(){
- const tiempo=60/132; // 132 pulsos por minuto
- while(siguienteNota<audio.currentTime+.35){
-  const nota=MELODIA[indice],duracion=nota[1]*tiempo;
-  if(nota[0])campana(nota[0],siguienteNota,duracion,.32);
-  if(indice%4===0)campana(BAJO[(indice/4)%BAJO.length],siguienteNota,tiempo*3.6,.12);
-  siguienteNota+=duracion;
-  indice=(indice+1)%MELODIA.length;
- }
-}
-async function alternarMusica(){
- if(!audio){
-  audio=new(window.AudioContext||window.webkitAudioContext)();
-  ganancia=audio.createGain();ganancia.gain.value=.8;ganancia.connect(audio.destination);
- }
- if(temporizador){
-  clearInterval(temporizador);temporizador=null;
-  await audio.suspend();
+const reproductor=document.getElementById('reproductor');
+function alternarMusica(){
+ if(reproductor.firstChild){
+  reproductor.innerHTML='';
+  reproductor.classList.add('oculto');
   botonMusica.textContent='🎄 Música de Navidad: encender';
   botonMusica.classList.remove('activo');botonMusica.setAttribute('aria-pressed','false');
  }else{
-  await audio.resume();
-  indice=0;siguienteNota=audio.currentTime+.06;programar();
-  temporizador=setInterval(programar,120);
+  const iframe=document.createElement('iframe');
+  iframe.src='https://www.youtube-nocookie.com/embed/K3warxmm1H4?autoplay=1&loop=1&playlist=K3warxmm1H4&rel=0';
+  iframe.title='Música de Navidad en YouTube';
+  iframe.allow='autoplay; encrypted-media; picture-in-picture';
+  iframe.allowFullscreen=true;
+  reproductor.appendChild(iframe);
+  reproductor.classList.remove('oculto');
   botonMusica.textContent='🔇 Música de Navidad: apagar';
   botonMusica.classList.add('activo');botonMusica.setAttribute('aria-pressed','true');
  }
