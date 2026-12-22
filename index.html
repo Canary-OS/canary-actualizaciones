@@ -18,6 +18,8 @@ nav button{border:2px solid var(--amarillo);background:transparent;color:#fff;pa
 nav button.activo{background:var(--amarillo);color:#06265c}
 nav button .icono{width:30px;height:30px;border-radius:50%;flex:none;display:block}
 nav button img.icono{border-radius:9px}
+#musica{margin-top:16px;border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;padding:10px 20px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
+#musica.activo{background:var(--amarillo);color:#06265c}
 main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
 .actual{background:linear-gradient(90deg,var(--amarillo),#ffe766);color:#06265c;border-radius:18px;padding:18px 20px;margin-bottom:22px;font-weight:700}
 .actual small{display:block;font-weight:600;margin-top:4px}
@@ -41,12 +43,14 @@ footer b{color:var(--amarillo)}
 <button data-tab="windows"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Windows</button>
 <button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
 </nav>
+<button id="musica" type="button" aria-pressed="false">🎄 Música de Navidad: encender</button>
 </header>
 <main id="contenido"></main>
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{actual:"0.8.9",nota:"Administrador de tareas completo, navegador grande y fondo Navidad también al entrar.",versiones:[
+canaryos:{actual:"0.9.0",nota:"Fondo Navidad en todos los monitores, actualización que se autorrepara y reproductor en una sola ventana.",versiones:[
+["0.9.0","22 dic 2026",["❌ Error: fondo negro en vez de la imagen en algunos monitores","✅ Arreglo: fondo Navidad aplicado a todos los monitores","❌ Error: CanaryOS Update se quedaba en «Reintentando la comprobación» en la máquina virtual","✅ Arreglo: DNS autorreparable antes de reintentar y detalle del error visible","❌ Error: el navegador avisaba de que la instalación automática es para Windows","✅ Arreglo: dentro de CanaryOS el navegador se actualiza con CanaryOS Update","❌ Error: el reproductor abría dos ventanas","✅ Arreglo: una sola ventana, la principal con la música"]],
 ["0.8.9","21 dic 2026",["Administrador de tareas completo: CPU, memoria, disco, Ethernet y GPU","Navegador grande que pinta bien, también en máquina virtual","Menos consumo de CPU y multihilo 2–4 núcleos","Punto de restauración antes de descargar cada actualización","Cartel de error / reparado dentro del sistema","Fondo Navidad 2026/2027 también al iniciar sesión"]],
 ["0.8.8","21 dic 2026",["Clic derecho en Inicio con ventana flotante estilo Windows","Inicio limpio con solo 7 programas","Fondo Navidad 2026/2027","Multihilo: usa 2–4 núcleos en vez de 1"]],
 ["0.8.7","21 dic 2026",["Canary Navegador Electron, igual que en Windows","Firefox incluido mientras tanto","JavaScript activo de fábrica: Google, YouTube y Jellyfin cargan","Actualización que descarga de verdad, con progreso visible"]],
@@ -101,6 +105,55 @@ function pintar(clave){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>pintar(b.dataset.tab)));
 pintar('canaryos');
+// Música navideña original generada con WebAudio (sin archivos externos ni autoplay).
+const botonMusica=document.getElementById('musica');
+let audio=null,ganancia=null,temporizador=null,siguienteNota=0,indice=0;
+// Melodía propia en Do mayor: [frecuencia, duración en tiempos]. 0 = silencio.
+const MELODIA=[[523.25,1],[659.25,1],[783.99,1],[659.25,1],[880,1.5],[783.99,.5],[659.25,1],[587.33,1],
+[523.25,1],[659.25,1],[698.46,1],[587.33,1],[659.25,2],[0,1],[783.99,1],
+[880,1],[783.99,1],[659.25,1],[783.99,1],[1046.5,1.5],[880,.5],[783.99,1],[659.25,1],
+[698.46,1],[587.33,1],[523.25,1],[587.33,1],[659.25,2],[0,2]];
+const BAJO=[130.81,196,174.61,196,130.81,196,174.61,196];
+function campana(frecuencia,cuando,duracion,volumen){
+ const osc=audio.createOscillator(),armonico=audio.createOscillator(),envolvente=audio.createGain(),gananciaArmonico=audio.createGain();
+ osc.type='sine';osc.frequency.value=frecuencia;
+ armonico.type='sine';armonico.frequency.value=frecuencia*3;
+ gananciaArmonico.gain.value=.18;
+ envolvente.gain.setValueAtTime(0,cuando);
+ envolvente.gain.linearRampToValueAtTime(volumen,cuando+.015);
+ envolvente.gain.exponentialRampToValueAtTime(.0001,cuando+Math.max(duracion,.55));
+ osc.connect(envolvente);armonico.connect(gananciaArmonico);gananciaArmonico.connect(envolvente);envolvente.connect(ganancia);
+ osc.start(cuando);armonico.start(cuando);osc.stop(cuando+duracion+.1);armonico.stop(cuando+duracion+.1);
+}
+function programar(){
+ const tiempo=60/132; // 132 pulsos por minuto
+ while(siguienteNota<audio.currentTime+.35){
+  const nota=MELODIA[indice],duracion=nota[1]*tiempo;
+  if(nota[0])campana(nota[0],siguienteNota,duracion,.32);
+  if(indice%4===0)campana(BAJO[(indice/4)%BAJO.length],siguienteNota,tiempo*3.6,.12);
+  siguienteNota+=duracion;
+  indice=(indice+1)%MELODIA.length;
+ }
+}
+async function alternarMusica(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  ganancia=audio.createGain();ganancia.gain.value=.8;ganancia.connect(audio.destination);
+ }
+ if(temporizador){
+  clearInterval(temporizador);temporizador=null;
+  await audio.suspend();
+  botonMusica.textContent='🎄 Música de Navidad: encender';
+  botonMusica.classList.remove('activo');botonMusica.setAttribute('aria-pressed','false');
+ }else{
+  await audio.resume();
+  indice=0;siguienteNota=audio.currentTime+.06;programar();
+  temporizador=setInterval(programar,120);
+  botonMusica.textContent='🔇 Música de Navidad: apagar';
+  botonMusica.classList.add('activo');botonMusica.setAttribute('aria-pressed','true');
+ }
+}
+botonMusica.addEventListener('click',alternarMusica);
 </script>
 </body>
 </html>
