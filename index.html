@@ -64,7 +64,7 @@ footer b{color:var(--amarillo)}
 
 <section id="chat-canary" style="max-width:900px;margin:24px auto;padding:20px;background:rgba(255,255,255,.95);border:3px solid #0b3d91;border-radius:16px;color:#10243e">
 <h2 style="text-align:center">💬 Chat Canary</h2>
-<p style="text-align:center">Habla con quien esté en la web ahora mismo, <b>sin cuenta</b>: elige un nick y escribe.</p>
+<p style="text-align:center">Habla con quien esté en la web o en Canary Chat de CanaryOS ahora mismo, <b>sin cuenta</b>: elige un nick y escribe.</p>
 <p style="background:#fff3cd;border:2px solid #f7c948;border-radius:10px;padding:10px"><b>Dicho claro:</b> este chat usa un broker MQTT <b>público y gratuito</b> (el mismo sistema que Canary Chat). Cualquiera que sepa el canal puede leerlo, los mensajes no se guardan y no hay moderación automática. No pongas contraseñas, correos ni datos privados. Para algo privado, usa el buzón de abajo.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
 <label>Tu nick <input id="chat-nick" type="text" maxlength="24" style="padding:10px;border-radius:10px;border:2px solid #0b3d91"></label>
@@ -158,7 +158,8 @@ texto.addEventListener('keydown',e=>{if(e.key==='Enter')enviar();});
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{actual:"1.0.0",nota:"Versión final: arreglo de actualización y login a tu manera.",versiones:[
+canaryos:{actual:"1.0.1",nota:"Canary Chat y esta web ya hablan en la misma sala general.",versiones:[
+["1.0.1","23 dic 2026",["💬 Canary Chat: Sala general como el chat de esta web, mismo canal","🌐 Al abrir Canary Chat entras en la sala: tu nick, contador en línea y mensajes entre la web y la app","👥 Tus contactos de siempre siguen en la lista, debajo de la sala","🔐 Login: tu nombre ya puesto, solo la contraseña (sin entrar directo)"]],
 ["1.0.0","23 dic 2026",["❌ Error: la actualización a la 0.9.9 no se aplicaba y seguía en la 0.9.8","✅ Arreglo: manifiesto de todos los espejos sin caché, gana la más nueva y se reintenta mientras GitHub publica","🔐 Login sin autologin forzado: tu usuario ya puesto, solo contraseña, interruptor recordar usuario","🧹 Fuera accesos de GParted/htop si no se instalaron desde la Tienda","💬 Chat Canary en esta web, sin cuenta (broker público, dicho claro en la propia web)","✅ Incluye todo lo de la 0.9.9"]],
 ["0.9.9","22 dic 2026",["❌ Error: las apps instaladas desde la Tienda no aparecían en la lista principal de Inicio","✅ Arreglo: todas las apps de la Tienda aparecen en Inicio, también Chrome y Opera","❌ Error: acceso de escritorio «lanzador no confiable»","✅ Arreglo: accesos confiables automáticamente, sin aviso","🔐 Login recordado: tu usuario ya puesto y entrada directa, sin guardar contraseña en claro"]],
 ["0.9.8","22 dic 2026",["❌ Error: al canario del fondo/login y la Tienda le faltaban el pico y las patas","✅ Arreglo: canario completo, con pico y patas, posado sobre la línea amarilla inferior","🛍️ Tienda: canario completo sobre azul oscuro, con contraste sobre el amarillo","🏠 Inicio: Canary Tienda y lo instalado desde ella arriba en la lista principal, visible sin bajar","🔐 Inicio de sesión: interruptor claro «Recordar e iniciar automáticamente»; tu usuario ya sale puesto en la pantalla de entrar","🐤 Canary Chat online entre casas: registro con correo y contraseña, nick único inventado por ti, y añadir contactos buscando su nick","🌐 Tienda: Google Chrome y Opera oficiales, con aviso de repositorio externo oficial"]],
