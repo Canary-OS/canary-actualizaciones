@@ -13,6 +13,8 @@ header{text-align:center;padding:22px 18px 16px;background:linear-gradient(rgba(
 header img.logo{width:84px;height:84px;border-radius:28px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 h1{margin:14px 0 4px;font-size:clamp(2rem,6vw,3.4rem)}h1 .os{color:var(--amarillo)}
 .sub{color:var(--suave);margin:0 0 20px}
+#reloj-canarias{display:inline-block;margin:2px auto 10px;padding:8px 22px;border:2px solid var(--amarillo);border-radius:999px;background:rgba(2,18,51,.65);color:#fff;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#reloj-canarias small{display:block;font-size:.78rem;font-weight:700;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
 #hamburguesa{border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;width:52px;height:44px;border-radius:12px;font-size:1.4rem;cursor:pointer}
 nav{display:none;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px;background:rgba(2,18,51,.55);border-top:2px solid var(--amarillo);border-bottom:2px solid var(--amarillo);margin-top:14px}
 nav.abierto{display:flex}
@@ -49,6 +51,7 @@ footer b{color:var(--amarillo)}
 <header>
 <img class="logo" src="logo.png" alt="Logo Canary">
 <h1>Canary<span class="os">OS</span></h1>
+<div><span id="reloj-canarias" role="timer" aria-label="Hora en Canarias"><small>🕐 Hora en Canarias</small><span id="reloj-hora">--:--:--</span></span></div>
 <p class="sub">Actualizaciones del sistema operativo y del navegador 💙💛</p>
 <button id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <nav id="barra-menu">
@@ -184,7 +187,7 @@ texto.addEventListener('keydown',e=>{if(e.key==='Enter')enviar();});
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{descarga:{texto:"⬇️ Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"Imagen ISO de 1,2 GB desde Google Drive · para pendrive o máquina virtual",url:"https://drive.usercontent.google.com/download?id=1Arbc0DfWGLgQXSxb9w3RWxwEZNfSnbxf&export=download&confirm=t"},actual:"1.0.2",nota:"Clic derecho en Inicio como Windows y copiar en el navegador sin ir atrás.",versiones:[
+canaryos:{descarga:{texto:"⬇️ Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"Imagen ISO de 1,2 GB · descarga directa para pendrive o máquina virtual",url:"https://drive.usercontent.google.com/download?id=1Arbc0DfWGLgQXSxb9w3RWxwEZNfSnbxf&export=download&confirm=t"},actual:"1.0.2",nota:"Clic derecho en Inicio como Windows y copiar en el navegador sin ir atrás.",versiones:[
 ["1.0.2","23 dic 2026",["🖱️ Inicio: clic derecho en una app abre Abrir, Abrir ubicación de archivo, Compartir y Quitar de la lista","🧹 Lo quitado de Inicio no vuelve al actualizar","📋 Navegador: copiar texto seleccionado con clic derecho ya no va atrás (el menú salía desplazado y caías sobre Atrás)","🌐 Navegador Linux 1.0.1 dentro de CanaryOS","🌐 Esta web: solo la última versión visible, botón Ver más para las anteriores, y chat y buzón arriba"]],
 ["1.0.1","23 dic 2026",["💬 Canary Chat: Sala general como el chat de esta web, mismo canal","🌐 Al abrir Canary Chat entras en la sala: tu nick, contador en línea y mensajes entre la web y la app","👥 Tus contactos de siempre siguen en la lista, debajo de la sala","🔐 Login: tu nombre ya puesto, solo la contraseña (sin entrar directo)"]],
 ["1.0.0","23 dic 2026",["❌ Error: la actualización a la 0.9.9 no se aplicaba y seguía en la 0.9.8","✅ Arreglo: manifiesto de todos los espejos sin caché, gana la más nueva y se reintenta mientras GitHub publica","🔐 Login sin autologin forzado: tu usuario ya puesto, solo contraseña, interruptor recordar usuario","🧹 Fuera accesos de GParted/htop si no se instalaron desde la Tienda","💬 Chat Canary en esta web, sin cuenta (broker público, dicho claro en la propia web)","✅ Incluye todo lo de la 0.9.9"]],
@@ -215,7 +218,7 @@ canaryos:{descarga:{texto:"⬇️ Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"
 ["0.2","19 dic 2026",["Interfaz pulida, botón Apagar","CanaryOS Update gráfico"]],
 ["0.1","19 dic 2026",["Primera versión: Debian 13 + XFCE ligero tipo Windows 7","Azul y amarillo canario"]]
 ]},
-windows:{descarga:{texto:"⬇️ Descargar Canary Navegador Windows 1.5.0",detalle:"Instalador para Windows desde Google Drive",url:"https://drive.usercontent.google.com/download?id=1y32fvU_-dVq6XyE5AjOOboAASu9z3afz&export=download&confirm=t"},actual:"1.5.0",nota:"Pestañas ilimitadas que se encogen como en CanaryOS y contador de horas de uso en Configuración.",versiones:[
+windows:{descarga:{texto:"⬇️ Descargar Canary Navegador Windows 1.5.0",detalle:"Instalador para Windows · descarga directa",url:"https://drive.usercontent.google.com/download?id=1y32fvU_-dVq6XyE5AjOOboAASu9z3afz&export=download&confirm=t"},actual:"1.5.0",nota:"Pestañas ilimitadas que se encogen como en CanaryOS y contador de horas de uso en Configuración.",versiones:[
 ["1.5.0","23 dic 2026",["🗂️ Pestañas ilimitadas que se encogen como en el navegador de CanaryOS, botón + siempre visible","⏱️ Contador de horas de uso en Configuración, sigue sumando aunque cierres el navegador","🚫 No ofrece actualizaciones Linux: solo instalador Windows"]],
 ["1.4.9","23 dic 2026",["⏱️ Contador de horas de uso en Configuración, persistente entre sesiones y actualizaciones","🥷 Bloqueador YouTube ninja sin anuncios ni detección","📁 Carpeta de descargas abre de verdad"]],
 ["1.4.8","21 dic 2026",["❌ Error: en pantalla grande la barra de arriba no se ocultaba sobre YouTube","✅ Arreglo: en pantalla completa (vídeo o F11) la barra se oculta; reaparece al mover el ratón arriba y Esc sale"]],
@@ -233,7 +236,7 @@ windows:{descarga:{texto:"⬇️ Descargar Canary Navegador Windows 1.5.0",detal
 ["1.1.0","20 dic 2026",["Borrar historial, descargas y configuración","Separar pestañas y bloqueador de anuncios"]],
 ["1.0.1","20 dic 2026",["Panel de historial ya no queda tapado"]]
 ]},
-android:{descarga:{texto:"⬇️ Descargar Canary Navegador Android 1.0.9 (APK)",detalle:"APK desde Google Drive · Android pedirá confirmar la instalación fuera de Play Store",url:"https://drive.usercontent.google.com/download?id=1yu-v5unKg20W6UwMn-jz9n-ILN9wD5N4&export=download&confirm=t"},actual:"1.0.9",nota:"Música en segundo plano vigilada sin límite y sesión multimedia en la notificación.",versiones:[
+android:{descarga:{texto:"⬇️ Descargar Canary Navegador Android 1.0.9 (APK)",detalle:"APK · descarga directa · Android pedirá confirmar la instalación fuera de Play Store",url:"https://drive.usercontent.google.com/download?id=1yu-v5unKg20W6UwMn-jz9n-ILN9wD5N4&export=download&confirm=t"},actual:"1.0.9",nota:"Música en segundo plano vigilada sin límite y sesión multimedia en la notificación.",versiones:[
 ["1.0.9","22 dic 2026",["🎵 La música en segundo plano ya no se para: vigilante cada 2 segundos y reanuda si YouTube pausa al salir","🔔 Sesión multimedia del sistema en la notificación: pausar y reanudar desde ahí sí funciona","🔋 En Configuración, «Música en segundo plano» ayuda a poner la batería sin restricciones"]],
 ["1.0.8","21 dic 2026",["❌ Error: la música de YouTube no seguía en segundo plano","✅ Arreglado: el servicio ya no roba el foco de audio, si YouTube pausa al salir se reanuda solo y el proceso no baja de prioridad al ocultarse","❌ Error: a los vídeos de YouTube les costaba ponerse","✅ Arreglado: carga más ligera (caché, agente limpio y scripts más ligeros)"]],
 ["1.0.7","21 dic 2026",["Música en segundo plano con control en la notificación","Las pestañas se cierran al cerrar la app","YouTube ajustado a la pantalla en horizontal"]],
@@ -245,7 +248,7 @@ android:{descarga:{texto:"⬇️ Descargar Canary Navegador Android 1.0.9 (APK)"
 ["1.0.1","21 dic 2026",["Versión intermedia del ajuste de pantalla completa"]],
 ["1.0.0","21 dic 2026",["Primera versión para Android, ligera con WebView Chromium","Google, favoritos con estrella, historial, descargas e incógnito","Bloqueador de anuncios y JavaScript activo de fábrica"]]
 ]},
-linux:{descarga:{texto:"⬇️ Descargar Canary Navegador Linux 1.0.1",detalle:"Paquete Linux desde Google Drive",url:"https://drive.usercontent.google.com/download?id=12jRH1kXxdfwamhyVeNmCIyRzHTbVxJRS&export=download&confirm=t"},actual:"1.0.1",nota:"Navegador Linux en su repo canaryos-navegador-linux, separado de CanaryOS y de Windows.",versiones:[
+linux:{descarga:{texto:"⬇️ Descargar Canary Navegador Linux 1.0.1",detalle:"Paquete Linux · descarga directa",url:"https://drive.usercontent.google.com/download?id=12jRH1kXxdfwamhyVeNmCIyRzHTbVxJRS&export=download&confirm=t"},actual:"1.0.1",nota:"Navegador Linux en su repo canaryos-navegador-linux, separado de CanaryOS y de Windows.",versiones:[
 ["1.0.1","23 dic 2026",["📋 Copiar texto seleccionado con clic derecho sin ir atrás","🖱️ El menú sale justo donde pulsas"]],
 ["1.0.0","22 dic 2026",["🌐 Primera version Linux con los mismos ajustes","🥷 Bloqueador YouTube ninja","📁 Carpeta de descargas abre de verdad (Thunar)","🔄 Se actualiza solo desde canaryos-navegador-linux, sin esperar a CanaryOS"]]
 ]}};
@@ -257,7 +260,7 @@ function pintar(clave){
  const d=DATOS[clave];
  const anteriores=d.versiones.slice(1);
  main.innerHTML='<div class="actual">✅ Versión actual: '+d.actual+'<small>'+d.nota+'</small></div>'+
- (d.descarga?'<a class="descarga" href="'+d.descarga.url+'">'+d.descarga.texto+'<small>'+d.descarga.detalle+'</small></a>':'')+
+ (d.descarga?'<a class="descarga" download rel="noreferrer" referrerpolicy="no-referrer" href="'+d.descarga.url+'">'+d.descarga.texto+'<small>'+d.descarga.detalle+'</small></a>':'')+
  tarjetaVersion(d.versiones[0])+
  (anteriores.length?
   '<button id="ver-mas" type="button" aria-expanded="false">Ver más versiones ('+anteriores.length+' anteriores) ▾</button>'+
@@ -300,6 +303,12 @@ document.addEventListener('click',e=>{
   e.target.outerHTML='<iframe src="https://www.youtube.com/embed/K3warxmm1H4?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=K3warxmm1H4" title="Música de Navidad en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  }
 });
+// Reloj con la hora de Canarias (Atlantic/Canary), se actualiza cada segundo.
+const relojHora=document.getElementById('reloj-hora');
+const formatoCanarias=new Intl.DateTimeFormat('es-ES',{timeZone:'Atlantic/Canary',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function pintarRelojCanarias(){relojHora.textContent=formatoCanarias.format(new Date());}
+pintarRelojCanarias();
+setInterval(pintarRelojCanarias,1000);
 // Menu hamburguesa: despliega la barra horizontal de pestañas.
 const hamburguesa=document.getElementById('hamburguesa');
 const barraMenu=document.getElementById('barra-menu');
