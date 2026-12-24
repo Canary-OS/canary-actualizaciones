@@ -44,27 +44,41 @@ main{max-width:920px;margin:0 auto;padding:18px 16px 8px}
 footer{text-align:center;color:var(--suave);padding:26px 16px 40px}
 footer b{color:var(--amarillo)}
 .oculto{display:none}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.version li{margin:4px 0}
+.version ul{list-style:none;padding-left:4px}
+.version li::before{content:"✓";color:var(--amarillo);font-weight:900;margin-right:8px}
 @media(max-width:560px){.version{padding:15px}nav button{flex:1}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-buzon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/></symbol>
+<symbol id="i-arbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-descargar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-corazones" viewBox="0 0 24 24"><path fill="#2f7fd0" d="M8.5 20s-5-3.2-5-7a2.8 2.8 0 0 1 5-1.7A2.8 2.8 0 0 1 13.5 13c0 3.8-5 7-5 7z"/><path fill="#f5c400" d="M15.5 20s-5-3.2-5-7a2.8 2.8 0 0 1 5-1.7A2.8 2.8 0 0 1 20.5 13c0 3.8-5 7-5 7z"/></symbol>
+</defs></svg>
 <header>
 <img class="logo" src="logo.png" alt="Logo Canary">
 <h1>Canary<span class="os">OS</span></h1>
-<div><span id="reloj-canarias" role="timer" aria-label="Hora en Canarias"><small>🕐 Hora en Canarias</small><span id="reloj-hora">--:--:--</span></span></div>
-<p class="sub">Actualizaciones del sistema operativo y del navegador 💙💛</p>
-<button id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<div><span id="reloj-canarias" role="timer" aria-label="Hora en Canarias"><small><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg> Hora en Canarias</small><span id="reloj-hora">--:--:--</span></span></div>
+<p class="sub">Actualizaciones del sistema operativo y del navegador <svg class="ic" aria-hidden="true"><use href="#i-corazones"/></svg></p>
+<button id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="barra-menu">
 <button data-tab="canaryos" class="activo"><svg class="icono" viewBox="0 0 100 100" role="img" aria-label="Islas Canarias"><circle cx="50" cy="50" r="47" fill="#073b8f" stroke="#ffd400" stroke-width="5"/><g fill="#ffd400"><path d="M14 66l9-5 6 8-4 9-9-3z"/><path d="M24 34l11-7 7 10-6 11-11-4z"/><path d="M36 61l13-5 6 10-8 8-12-4z"/><path d="M50 42l19-8 10 13-11 11-18-5z"/><path d="M68 66l15-6 8 11-9 10-15-5z"/><path d="M83 42l11-6 6 10-6 12-11-5z"/><path d="M88 24l10-3 3 9-8 6-7-5z"/></g></svg>CanaryOS Lite</button>
 <button data-tab="windows"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Windows</button>
 <button data-tab="android"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Android</button>
-<button type="button" onclick="document.getElementById('chat-canary').scrollIntoView({behavior:'smooth'})">💬 Chat Canary</button>
-<button type="button" onclick="document.getElementById('buzon').scrollIntoView({behavior:'smooth'})">📬 Buzón</button>
+<button type="button" onclick="document.getElementById('chat-canary').scrollIntoView({behavior:'smooth'})"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Chat Canary</button>
+<button type="button" onclick="document.getElementById('buzon').scrollIntoView({behavior:'smooth'})"><svg class="ic" aria-hidden="true"><use href="#i-buzon"/></svg> Buzón</button>
 <button data-tab="linux"><img class="icono" src="logo.png" alt="Logo Canary Navegador">Navegador Linux</button>
 </nav>
-<button id="musica" type="button" aria-pressed="false">🎄 Música de Navidad: mostrar</button>
+<button id="musica" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-arbol"/></svg> Música de Navidad: mostrar</button>
 <div id="reproductor" class="oculto">
-<p class="ayuda">🎄 Pulsa el reproductor y la música empieza</p>
+<p class="ayuda"><svg class="ic" aria-hidden="true"><use href="#i-arbol"/></svg> Pulsa el reproductor y la música empieza</p>
 <div class="marco"><button id="play-musica" type="button" style="width:100%;height:100%;border:0;border-radius:14px;background:linear-gradient(rgba(2,18,51,.35),rgba(2,18,51,.75)),url('fondo-navidad.jpg') center/cover;color:#fff;font-size:4rem;cursor:pointer" aria-label="Reproducir música de Navidad">▶</button></div>
 <p><a href="https://www.youtube.com/watch?v=K3warxmm1H4" target="_blank" rel="noopener">Si no suena aquí, abrir en YouTube</a></p>
 </div>
@@ -72,7 +86,7 @@ footer b{color:var(--amarillo)}
 <main id="contenido"></main>
 
 <section id="chat-canary" style="max-width:900px;margin:14px auto;padding:20px;background:rgba(255,255,255,.95);border:3px solid #0b3d91;border-radius:16px;color:#10243e">
-<h2 style="text-align:center">💬 Chat Canary</h2>
+<h2 style="text-align:center"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Chat Canary</h2>
 <p style="text-align:center">Habla con quien esté en la web o en Canary Chat de CanaryOS ahora mismo, <b>sin cuenta</b>: elige un nick y escribe.</p>
 <p style="background:#fff3cd;border:2px solid #f7c948;border-radius:10px;padding:10px"><b>Dicho claro:</b> este chat usa un broker MQTT <b>público y gratuito</b> (el mismo sistema que Canary Chat). Cualquiera que sepa el canal puede leerlo, los mensajes no se guardan y no hay moderación automática. No pongas contraseñas, correos ni datos privados. Para algo privado, usa el buzón de abajo.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -88,14 +102,14 @@ footer b{color:var(--amarillo)}
 </div>
 </section>
 <section id="buzon" style="max-width:900px;margin:14px auto;padding:20px;background:rgba(255,255,255,.92);border:3px solid #f7c948;border-radius:16px;color:#10243e;text-align:center">
-<h2>📬 Buzón de sugerencias, problemas y dudas</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-buzon"/></svg> Buzón de sugerencias, problemas y dudas</h2>
 <p>¿Una idea para CanaryOS o el navegador? ¿Algo falla? ¿Una duda? Escríbelo aquí, sin cuenta de GitHub:</p>
 <form id="form-buzon" action="https://formspree.io/f/mrpkyvvw" method="POST" style="max-width:560px;margin:0 auto;text-align:left;display:grid;gap:10px">
 <label>Tipo
 <select name="tipo" required style="width:100%;padding:10px;border-radius:10px;border:2px solid #0b3d91">
-<option value="sugerencia">💡 Sugerencia</option>
-<option value="problema">❌ Problema</option>
-<option value="duda">❓ Duda</option>
+<option value="sugerencia">Sugerencia</option>
+<option value="problema">Problema</option>
+<option value="duda">Duda</option>
 </select></label>
 <label>Nombre (opcional)
 <input type="text" name="nombre" placeholder="Tu nombre" style="width:100%;padding:10px;border-radius:10px;border:2px solid #0b3d91;box-sizing:border-box"></label>
@@ -103,7 +117,7 @@ footer b{color:var(--amarillo)}
 <input type="email" name="correo" placeholder="tu@correo.com" style="width:100%;padding:10px;border-radius:10px;border:2px solid #0b3d91;box-sizing:border-box"></label>
 <label>Mensaje
 <textarea name="mensaje" required rows="5" placeholder="Cuéntanos…" style="width:100%;padding:10px;border-radius:10px;border:2px solid #0b3d91;box-sizing:border-box"></textarea></label>
-<button type="submit" style="background:#0b3d91;color:#fff;padding:12px 22px;border:none;border-radius:999px;font-weight:bold;cursor:pointer">✍️ Enviar al buzón</button>
+<button type="submit" style="background:#0b3d91;color:#fff;padding:12px 22px;border:none;border-radius:999px;font-weight:bold;cursor:pointer">Enviar al buzón</button>
 <p id="buzon-estado" role="status" aria-live="polite" style="text-align:center;font-weight:bold;margin:4px 0"></p>
 </form>
 </section>
@@ -134,8 +148,8 @@ function contar(){
 }
 setInterval(contar,15000);
 function conectar(i){
- if(typeof mqtt==='undefined'){estado.textContent='❌ No se pudo cargar el chat. Recarga la página.';return;}
- if(i>=BROKERS.length){estado.textContent='❌ Sin conexión con el chat. Inténtalo en un rato.';btnConectar.disabled=false;return;}
+ if(typeof mqtt==='undefined'){estado.textContent='No se pudo cargar el chat. Recarga la página.';return;}
+ if(i>=BROKERS.length){estado.textContent='Sin conexión con el chat. Inténtalo en un rato.';btnConectar.disabled=false;return;}
  estado.textContent='Conectando…';
  const nick=(nickEl.value.trim()||'invitado').slice(0,24);
  localStorage.setItem('canary-chat-nick',nick);
@@ -144,13 +158,13 @@ function conectar(i){
  let entro=false;
  cliente.on('connect',()=>{
   entro=true;conectado=true;
-  estado.textContent='✅ Conectado como '+nick;
+  estado.textContent='Conectado como '+nick;
   btnConectar.textContent='Salir';btnConectar.disabled=false;
   texto.disabled=false;btnEnviar.disabled=false;texto.focus();
   cliente.subscribe([TOPICO,TOPICO_PRESENCIA+'+']);
   const presencia=()=>cliente.publish(TOPICO_PRESENCIA+miId,JSON.stringify({nick:nick,ts:Date.now()}),{retain:true});
   presencia();cliente._latido=setInterval(presencia,30000);
-  sistema('Has entrado al Chat Canary. Sé amable 💙💛');
+  sistema('Has entrado al Chat Canary. Sé amable');
  });
  cliente.on('message',(topico,carga)=>{
   const txt=carga.toString();
@@ -187,22 +201,23 @@ texto.addEventListener('keydown',e=>{if(e.key==='Enter')enviar();});
 <footer>Hecho por <b>Sergio</b> y <b>Yago</b> · Ligero. Rápido. Tuyo.</footer>
 <script>
 const DATOS={
-canaryos:{descarga:{texto:"⬇️ Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"Imagen ISO de 1,2 GB · descarga directa para pendrive o máquina virtual · la ISO sigue siendo la 1.0.2 (no hay ISO 1.0.4): la 1.0.4 llega por CanaryOS Update",url:"https://drive.usercontent.google.com/download?id=1Arbc0DfWGLgQXSxb9w3RWxwEZNfSnbxf&export=download&confirm=t"},actual:"1.0.4",nota:"Rescate: trae el navegador Linux 1.0.5 dentro y arregla el bucle al instalar la 1.0.4 del navegador. Llega por Update; la ISO de descarga sigue siendo la 1.0.2.",versiones:[
-["1.0.4","24 dic 2026",["🛟 Rescate: navegador Linux 1.0.5 dentro del sistema, llega por CanaryOS Update sin reinstalar","🔁 Arreglo del bucle: al instalar el navegador Linux 1.0.4 se descargaba pero al reiniciar volvía el código del sistema y ofrecía lo mismo otra vez","🌐 Ahora el navegador carga el paquete actualizado más nuevo al arrancar; las siguientes actualizaciones propias ya no entran en bucle","💿 No hay ISO 1.0.4: la ISO de esta web sigue siendo la 1.0.2 y luego se actualiza por Update"]],
-["1.0.3","23 dic 2026",["🛟 Rescate: la 1.0.2 ya instalada llevaba dentro Canary Navegador Linux 1.0.1","🌐 Esta 1.0.3 mete el navegador Linux 1.0.3 dentro del sistema para que llegue por CanaryOS Update, sin reinstalar","▶️ Navegador 1.0.3: YouTube sin tocar (ni red ni script) para que no se corte con error en el anuncio, y actualizador propio arreglado","💬 WhatsApp Web, ⏱️ tiempo de uso solo activo, 🕶️ incógnito en Ajustes, 🕐 reloj hora de Canarias y ⭐ favoritos plegables","🖱️ Todo lo de la 1.0.2: clic derecho en Inicio como Windows y copiar texto sin ir atrás","💿 No hay ISO 1.0.3: la ISO de esta web sigue siendo la 1.0.2 y luego se actualiza a 1.0.3 por Update"]],
-["1.0.2","23 dic 2026",["🖱️ Inicio: clic derecho en una app abre Abrir, Abrir ubicación de archivo, Compartir y Quitar de la lista","🧹 Lo quitado de Inicio no vuelve al actualizar","📋 Navegador: copiar texto seleccionado con clic derecho ya no va atrás (el menú salía desplazado y caías sobre Atrás)","🌐 Navegador Linux 1.0.3 dentro de CanaryOS: paridad Windows 1.5.2 y actualizador propio arreglado","🌐 Esta web: solo la última versión visible, botón Ver más para las anteriores, y chat y buzón arriba"]],
-["1.0.1","23 dic 2026",["💬 Canary Chat: Sala general como el chat de esta web, mismo canal","🌐 Al abrir Canary Chat entras en la sala: tu nick, contador en línea y mensajes entre la web y la app","👥 Tus contactos de siempre siguen en la lista, debajo de la sala","🔐 Login: tu nombre ya puesto, solo la contraseña (sin entrar directo)"]],
-["1.0.0","23 dic 2026",["❌ Error: la actualización a la 0.9.9 no se aplicaba y seguía en la 0.9.8","✅ Arreglo: manifiesto de todos los espejos sin caché, gana la más nueva y se reintenta mientras GitHub publica","🔐 Login sin autologin forzado: tu usuario ya puesto, solo contraseña, interruptor recordar usuario","🧹 Fuera accesos de GParted/htop si no se instalaron desde la Tienda","💬 Chat Canary en esta web, sin cuenta (broker público, dicho claro en la propia web)","✅ Incluye todo lo de la 0.9.9"]],
-["0.9.9","22 dic 2026",["❌ Error: las apps instaladas desde la Tienda no aparecían en la lista principal de Inicio","✅ Arreglo: todas las apps de la Tienda aparecen en Inicio, también Chrome y Opera","❌ Error: acceso de escritorio «lanzador no confiable»","✅ Arreglo: accesos confiables automáticamente, sin aviso","🔐 Login recordado: tu usuario ya puesto y entrada directa, sin guardar contraseña en claro"]],
-["0.9.8","22 dic 2026",["❌ Error: al canario del fondo/login y la Tienda le faltaban el pico y las patas","✅ Arreglo: canario completo, con pico y patas, posado sobre la línea amarilla inferior","🛍️ Tienda: canario completo sobre azul oscuro, con contraste sobre el amarillo","🏠 Inicio: Canary Tienda y lo instalado desde ella arriba en la lista principal, visible sin bajar","🔐 Inicio de sesión: interruptor claro «Recordar e iniciar automáticamente»; tu usuario ya sale puesto en la pantalla de entrar","🐤 Canary Chat online entre casas: registro con correo y contraseña, nick único inventado por ti, y añadir contactos buscando su nick","🌐 Tienda: Google Chrome y Opera oficiales, con aviso de repositorio externo oficial"]],
-["0.9.7","22 dic 2026",["❌ Error: el menu Inicio se iba al centro de la pantalla","✅ Arreglo: solo CanaryOS Update y Acerca de se centran; Inicio abajo a la izquierda pegado a la barra","🦜 Tienda: periquito real sin fondo, volando a la derecha y ajustado para ver las apps","🛍️ App instalada en la Tienda: aparece en el menu Inicio y en el escritorio","🌐 Navegador Linux 1.0.0 ya sale (fuera el 1.4.9 viejo que lo tapaba)","⚡ Update ya no falla con el navegador abierto","⏱ Navegador: horas de uso acumuladas en Configuración","🔐 Login: tu imagen, usuario recordado y entrar directo opcional sin guardar contraseña","✨ Login limpio: cuadro centrado, título CanaryOS y sin barra superior","🐤 Nuevo: Canary Chat azul clásico con contactos, estados, zumbido y emoticonos en tu red local"]],
-["0.9.6","22 dic 2026",["⚡ Update salta rapido sin tardar","🦜 Tienda con periquito real del fondo Navidad","📁 Carpeta de descargas abre de verdad","🥷 Bloqueador YouTube ninja sin anuncios ni deteccion","🌐 Navegador Linux 1.0.0 en repo canaryos-navegador-linux"]],
-["0.9.5","22 dic 2026",["🦜 Tienda alegre estilo canario con periquito","🧹 Inicio solo con apps de CanaryOS y las instaladas desde la Tienda","🖥️ Este equipo estilo Windows, ventanas centradas","🎵 Reproductor más compacto y colorido, volumen al 100 % de fábrica","🌐 Navegador 1.4.9: tema claro de fábrica u oscuro, descargas claras, YouTube sin retraso y actualización separada de CanaryOS"]],
-["0.9.4","22 dic 2026",["🛍️ Nuevo: icono bolsa amarilla para Canary Tienda, el del cartel","⚡ Nuevo: Opciones de energía estilo Windows: planes Equilibrado, Economizador y Alto rendimiento","🌙 Apagar pantalla y suspensión en Nunca o con tiempos; de fábrica Nunca"]],
-["0.9.3","22 dic 2026",["❌ Error: el navegador no abría tras actualizar, faltaba libffmpeg.so","✅ Arreglo: librerías completas del navegador legibles por el usuario en el paquete y en la ISO","❌ Error: Canary Tienda no abría","✅ Arreglo: Tienda reparada y probada"]],
-["0.9.2","22 dic 2026",["❌ Error: el navegador no abría tras la 0.9.1","✅ Arreglo: limpieza de bloqueo y caché gráfica, reintento sin GPU y perfil reparado","❌ Error: Update pedía contraseña y fallaba en la ventana","✅ Arreglo: permisos acotados solo para actualizar, sin contraseña","🛍️ Canary Tienda: título limpio y apps gratuitas","ℹ️ Nuevo: Acerca de CanaryOS y versión clara en Update"]],
-["0.9.1","22 dic 2026",["❌ Error: reproductor justo","✅ Arreglo: aleatorio, repetir, saltos de 10s y teclas","❌ Error: en el navegador no se podía hacer clic derecho","✅ Arreglo: menú de clic derecho en página y barra","❌ Error: fallo de sonido en PC real y volumen en la otra pantalla","✅ Arreglo: salida interna desmuteada y volumen en la pantalla principal","❌ Error: WhatsApp Web rechazaba el navegador y la barra tapaba el vídeo","✅ Arreglo: navegador 1.4.8 como Chrome moderno y barra oculta en pantalla completa","❌ Error: Update fallaba en live sin escribir un comando en terminal","✅ Arreglo: registro escribible siempre, sin terminal","❌ Error: con 2 pantallas cada cosa salía en una distinta","✅ Arreglo: barra, fondo, volumen y ventanas en la principal","🛍️ Nuevo: Canary Tienda con apps gratuitas para instalar y desinstalar"]],
-["0.9.0","22 dic 2026",["❌ Error: fondo negro en vez de la imagen en algunos monitores","✅ Arreglo: fondo Navidad aplicado a todos los monitores","❌ Error: CanaryOS Update se quedaba en «Reintentando la comprobación» en la máquina virtual","✅ Arreglo: DNS autorreparable antes de reintentar y detalle del error visible","❌ Error: el navegador avisaba de que la instalación automática es para Windows","✅ Arreglo: dentro de CanaryOS el navegador se actualiza con CanaryOS Update","❌ Error: el reproductor abría dos ventanas","✅ Arreglo: una sola ventana, la principal con la música"]],
+canaryos:{descarga:{texto:"<svg class="ic" aria-hidden="true"><use href="#i-descargar"/></svg> Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"Imagen ISO de 1,2 GB · descarga directa para pendrive o máquina virtual · la ISO sigue siendo la 1.0.2 (no hay ISO 1.0.4): la 1.0.4 llega por CanaryOS Update",url:"https://drive.usercontent.google.com/download?id=1Arbc0DfWGLgQXSxb9w3RWxwEZNfSnbxf&export=download&confirm=t"},actual:"1.0.5",nota:"Iconos de verdad: fuente de emoji incluida y navegador Linux 1.0.6 con iconos SVG, sin cuadraditos vacíos. Botón rojo de apagado del login en el centro de la fila inferior, entre Cancelar e Iniciar sesión. Llega por Update; la ISO de descarga sigue siendo la 1.0.2.",versiones:[
+["1.0.5","24 dic 2026",["Iconos sin cuadraditos: CanaryOS ahora trae fuente de emoji (Noto Color Emoji), así los emojis se ven en el navegador, la web y cualquier página","Navegador Linux 1.0.6 dentro, con iconos SVG propios en Configuración, reloj de Canarias y descargas","Login: el botón rojo de apagado baja al centro de la fila inferior, entre Cancelar e Iniciar sesión","Canary Tienda: Canary Antivirus (ClamAV) en el catálogo, con su estado claro y botón para abrirlo si ya está instalado","Canary Tienda: cada app con su logo original junto al nombre, como VLC con su cono","Fondo Carnavales 2027 con el canario: en febrero se coloca solo, sin tocar la barra","Fondos por estacion con el canario y cambio automatico: diciembre Navidad, enero Invierno, febrero Carnavales, primavera 20 mar, verano 21 jun, otono 22 sep"]],
+["1.0.4","24 dic 2026",["Rescate: navegador Linux 1.0.5 dentro del sistema, llega por CanaryOS Update sin reinstalar","Arreglo del bucle: al instalar el navegador Linux 1.0.4 se descargaba pero al reiniciar volvía el código del sistema y ofrecía lo mismo otra vez","Ahora el navegador carga el paquete actualizado más nuevo al arrancar; las siguientes actualizaciones propias ya no entran en bucle","No hay ISO 1.0.4: la ISO de esta web sigue siendo la 1.0.2 y luego se actualiza por Update"]],
+["1.0.3","23 dic 2026",["Rescate: la 1.0.2 ya instalada llevaba dentro Canary Navegador Linux 1.0.1","Esta 1.0.3 mete el navegador Linux 1.0.3 dentro del sistema para que llegue por CanaryOS Update, sin reinstalar","▶Navegador 1.0.3: YouTube sin tocar (ni red ni script) para que no se corte con error en el anuncio, y actualizador propio arreglado","WhatsApp Web, ⏱tiempo de uso solo activo, incógnito en Ajustes, reloj hora de Canarias y favoritos plegables","Todo lo de la 1.0.2: clic derecho en Inicio como Windows y copiar texto sin ir atrás","No hay ISO 1.0.3: la ISO de esta web sigue siendo la 1.0.2 y luego se actualiza a 1.0.3 por Update"]],
+["1.0.2","23 dic 2026",["Inicio: clic derecho en una app abre Abrir, Abrir ubicación de archivo, Compartir y Quitar de la lista","Lo quitado de Inicio no vuelve al actualizar","Navegador: copiar texto seleccionado con clic derecho ya no va atrás (el menú salía desplazado y caías sobre Atrás)","Navegador Linux 1.0.3 dentro de CanaryOS: paridad Windows 1.5.2 y actualizador propio arreglado","Esta web: solo la última versión visible, botón Ver más para las anteriores, y chat y buzón arriba"]],
+["1.0.1","23 dic 2026",["Canary Chat: Sala general como el chat de esta web, mismo canal","Al abrir Canary Chat entras en la sala: tu nick, contador en línea y mensajes entre la web y la app","Tus contactos de siempre siguen en la lista, debajo de la sala","Login: tu nombre ya puesto, solo la contraseña (sin entrar directo)"]],
+["1.0.0","23 dic 2026",["Error: la actualización a la 0.9.9 no se aplicaba y seguía en la 0.9.8","Arreglo: manifiesto de todos los espejos sin caché, gana la más nueva y se reintenta mientras GitHub publica","Login sin autologin forzado: tu usuario ya puesto, solo contraseña, interruptor recordar usuario","Fuera accesos de GParted/htop si no se instalaron desde la Tienda","Chat Canary en esta web, sin cuenta (broker público, dicho claro en la propia web)","Incluye todo lo de la 0.9.9"]],
+["0.9.9","22 dic 2026",["Error: las apps instaladas desde la Tienda no aparecían en la lista principal de Inicio","Arreglo: todas las apps de la Tienda aparecen en Inicio, también Chrome y Opera","Error: acceso de escritorio «lanzador no confiable»","Arreglo: accesos confiables automáticamente, sin aviso","Login recordado: tu usuario ya puesto y entrada directa, sin guardar contraseña en claro"]],
+["0.9.8","22 dic 2026",["Error: al canario del fondo/login y la Tienda le faltaban el pico y las patas","Arreglo: canario completo, con pico y patas, posado sobre la línea amarilla inferior","Tienda: canario completo sobre azul oscuro, con contraste sobre el amarillo","Inicio: Canary Tienda y lo instalado desde ella arriba en la lista principal, visible sin bajar","Inicio de sesión: interruptor claro «Recordar e iniciar automáticamente»; tu usuario ya sale puesto en la pantalla de entrar","Canary Chat online entre casas: registro con correo y contraseña, nick único inventado por ti, y añadir contactos buscando su nick","Tienda: Google Chrome y Opera oficiales, con aviso de repositorio externo oficial"]],
+["0.9.7","22 dic 2026",["Error: el menu Inicio se iba al centro de la pantalla","Arreglo: solo CanaryOS Update y Acerca de se centran; Inicio abajo a la izquierda pegado a la barra","Tienda: periquito real sin fondo, volando a la derecha y ajustado para ver las apps","App instalada en la Tienda: aparece en el menu Inicio y en el escritorio","Navegador Linux 1.0.0 ya sale (fuera el 1.4.9 viejo que lo tapaba)","Update ya no falla con el navegador abierto","⏱ Navegador: horas de uso acumuladas en Configuración","Login: tu imagen, usuario recordado y entrar directo opcional sin guardar contraseña","Login limpio: cuadro centrado, título CanaryOS y sin barra superior","Nuevo: Canary Chat azul clásico con contactos, estados, zumbido y emoticonos en tu red local"]],
+["0.9.6","22 dic 2026",["Update salta rapido sin tardar","Tienda con periquito real del fondo Navidad","Carpeta de descargas abre de verdad","Bloqueador YouTube ninja sin anuncios ni deteccion","Navegador Linux 1.0.0 en repo canaryos-navegador-linux"]],
+["0.9.5","22 dic 2026",["Tienda alegre estilo canario con periquito","Inicio solo con apps de CanaryOS y las instaladas desde la Tienda","Este equipo estilo Windows, ventanas centradas","Reproductor más compacto y colorido, volumen al 100 % de fábrica","Navegador 1.4.9: tema claro de fábrica u oscuro, descargas claras, YouTube sin retraso y actualización separada de CanaryOS"]],
+["0.9.4","22 dic 2026",["Nuevo: icono bolsa amarilla para Canary Tienda, el del cartel","Nuevo: Opciones de energía estilo Windows: planes Equilibrado, Economizador y Alto rendimiento","Apagar pantalla y suspensión en Nunca o con tiempos; de fábrica Nunca"]],
+["0.9.3","22 dic 2026",["Error: el navegador no abría tras actualizar, faltaba libffmpeg.so","Arreglo: librerías completas del navegador legibles por el usuario en el paquete y en la ISO","Error: Canary Tienda no abría","Arreglo: Tienda reparada y probada"]],
+["0.9.2","22 dic 2026",["Error: el navegador no abría tras la 0.9.1","Arreglo: limpieza de bloqueo y caché gráfica, reintento sin GPU y perfil reparado","Error: Update pedía contraseña y fallaba en la ventana","Arreglo: permisos acotados solo para actualizar, sin contraseña","Canary Tienda: título limpio y apps gratuitas","ℹNuevo: Acerca de CanaryOS y versión clara en Update"]],
+["0.9.1","22 dic 2026",["Error: reproductor justo","Arreglo: aleatorio, repetir, saltos de 10s y teclas","Error: en el navegador no se podía hacer clic derecho","Arreglo: menú de clic derecho en página y barra","Error: fallo de sonido en PC real y volumen en la otra pantalla","Arreglo: salida interna desmuteada y volumen en la pantalla principal","Error: WhatsApp Web rechazaba el navegador y la barra tapaba el vídeo","Arreglo: navegador 1.4.8 como Chrome moderno y barra oculta en pantalla completa","Error: Update fallaba en live sin escribir un comando en terminal","Arreglo: registro escribible siempre, sin terminal","Error: con 2 pantallas cada cosa salía en una distinta","Arreglo: barra, fondo, volumen y ventanas en la principal","Nuevo: Canary Tienda con apps gratuitas para instalar y desinstalar"]],
+["0.9.0","22 dic 2026",["Error: fondo negro en vez de la imagen en algunos monitores","Arreglo: fondo Navidad aplicado a todos los monitores","Error: CanaryOS Update se quedaba en «Reintentando la comprobación» en la máquina virtual","Arreglo: DNS autorreparable antes de reintentar y detalle del error visible","Error: el navegador avisaba de que la instalación automática es para Windows","Arreglo: dentro de CanaryOS el navegador se actualiza con CanaryOS Update","Error: el reproductor abría dos ventanas","Arreglo: una sola ventana, la principal con la música"]],
 ["0.8.9","21 dic 2026",["Administrador de tareas completo: CPU, memoria, disco, Ethernet y GPU","Navegador grande que pinta bien, también en máquina virtual","Menos consumo de CPU y multihilo 2–4 núcleos","Punto de restauración antes de descargar cada actualización","Cartel de error / reparado dentro del sistema","Fondo Navidad 2026/2027 también al iniciar sesión"]],
 ["0.8.8","21 dic 2026",["Clic derecho en Inicio con ventana flotante estilo Windows","Inicio limpio con solo 7 programas","Fondo Navidad 2026/2027","Multihilo: usa 2–4 núcleos en vez de 1"]],
 ["0.8.7","21 dic 2026",["Canary Navegador Electron, igual que en Windows","Firefox incluido mientras tanto","JavaScript activo de fábrica: Google, YouTube y Jellyfin cargan","Actualización que descarga de verdad, con progreso visible"]],
@@ -220,14 +235,14 @@ canaryos:{descarga:{texto:"⬇️ Descargar CanaryOS Lite 1.0.2 (ISO)",detalle:"
 ["0.2","19 dic 2026",["Interfaz pulida, botón Apagar","CanaryOS Update gráfico"]],
 ["0.1","19 dic 2026",["Primera versión: Debian 13 + XFCE ligero tipo Windows 7","Azul y amarillo canario"]]
 ]},
-windows:{descarga:{texto:"⬇️ Descargar Canary Navegador Windows 1.5.4",detalle:"Instalador para Windows · descarga directa",url:"https://drive.usercontent.google.com/download?id=1574ROXBzZAojhHK0qoS_85OurBjFwQTa&export=download&confirm=t"},actual:"1.5.4",nota:"Vuelta a la identificación anterior (como la 1.5.0) para que YouTube no se corte en el anuncio. Ojo: WhatsApp Web puede volver a rechazar el navegador; prioridad vídeos.",versiones:[
-["1.5.4","23 dic 2026",["▶️ YouTube: vuelta a la identificación de la 1.5.0, la que no se cortaba con «Se ha producido un error» en el anuncio","⚠️ WhatsApp Web puede volver a rechazar el navegador («works with Google Chrome 100+»): decisión de Sergio, prioridad que los vídeos se vean bien","🧹 Al abrirla por primera vez limpia una sola vez la sesión de YouTube (puede pedir iniciar sesión otra vez); favoritos e historial quedan igual","🕐 Reloj Canarias, uso solo activo, incógnito en Ajustes y favoritos plegables siguen igual"]],
-["1.5.3","23 dic 2026",["▶️ YouTube ya no se corta con «Se ha producido un error» en el corte de anuncio","🚫 En YouTube el navegador no toca nada: ni corta red ni silencia/salta el anuncio solo; los anuncios pasan como en Chrome","💬 WhatsApp Web, reloj Canarias y uso solo activo siguen igual"]],
-["1.5.2","23 dic 2026",["▶️ YouTube corregido: ya no debe salir «Se ha producido un error» al ver un vídeo","🥷 En YouTube el bloqueador no corta red ni códecs ni calidad; anuncio con «Saltar» se salta solo y sin botón pasa silenciado","💬 WhatsApp Web sigue entrando como en la 1.5.1"]],
-["1.5.1","23 dic 2026",["💬 WhatsApp Web ya entra: se presenta como Chrome moderno","⏱️ Tiempo de uso solo cuando estás usando el navegador; minimizado no cuenta","🕶 Modo incógnito en Configuración ⚙ y reloj hora Canarias en su sitio de la barra y bajo el título de inicio","⭐ Favoritos con botón Plegar/Desplegar"]],
-["1.5.0","23 dic 2026",["🗂️ Pestañas ilimitadas que se encogen como en el navegador de CanaryOS, botón + siempre visible","⏱️ Contador de horas de uso en Configuración, sigue sumando aunque cierres el navegador","🚫 No ofrece actualizaciones Linux: solo instalador Windows"]],
-["1.4.9","23 dic 2026",["⏱️ Contador de horas de uso en Configuración, persistente entre sesiones y actualizaciones","🥷 Bloqueador YouTube ninja sin anuncios ni detección","📁 Carpeta de descargas abre de verdad"]],
-["1.4.8","21 dic 2026",["❌ Error: en pantalla grande la barra de arriba no se ocultaba sobre YouTube","✅ Arreglo: en pantalla completa (vídeo o F11) la barra se oculta; reaparece al mover el ratón arriba y Esc sale"]],
+windows:{descarga:{texto:"<svg class="ic" aria-hidden="true"><use href="#i-descargar"/></svg> Descargar Canary Navegador Windows 1.5.4",detalle:"Instalador para Windows · descarga directa",url:"https://drive.usercontent.google.com/download?id=1574ROXBzZAojhHK0qoS_85OurBjFwQTa&export=download&confirm=t"},actual:"1.5.4",nota:"Vuelta a la identificación anterior (como la 1.5.0) para que YouTube no se corte en el anuncio. Ojo: WhatsApp Web puede volver a rechazar el navegador; prioridad vídeos.",versiones:[
+["1.5.4","23 dic 2026",["▶YouTube: vuelta a la identificación de la 1.5.0, la que no se cortaba con «Se ha producido un error» en el anuncio","WhatsApp Web puede volver a rechazar el navegador («works with Google Chrome 100+»): decisión de Sergio, prioridad que los vídeos se vean bien","Al abrirla por primera vez limpia una sola vez la sesión de YouTube (puede pedir iniciar sesión otra vez); favoritos e historial quedan igual","Reloj Canarias, uso solo activo, incógnito en Ajustes y favoritos plegables siguen igual"]],
+["1.5.3","23 dic 2026",["▶YouTube ya no se corta con «Se ha producido un error» en el corte de anuncio","En YouTube el navegador no toca nada: ni corta red ni silencia/salta el anuncio solo; los anuncios pasan como en Chrome","WhatsApp Web, reloj Canarias y uso solo activo siguen igual"]],
+["1.5.2","23 dic 2026",["▶YouTube corregido: ya no debe salir «Se ha producido un error» al ver un vídeo","En YouTube el bloqueador no corta red ni códecs ni calidad; anuncio con «Saltar» se salta solo y sin botón pasa silenciado","WhatsApp Web sigue entrando como en la 1.5.1"]],
+["1.5.1","23 dic 2026",["WhatsApp Web ya entra: se presenta como Chrome moderno","⏱Tiempo de uso solo cuando estás usando el navegador; minimizado no cuenta","Modo incógnito en Configuración y reloj hora Canarias en su sitio de la barra y bajo el título de inicio","Favoritos con botón Plegar/Desplegar"]],
+["1.5.0","23 dic 2026",["Pestañas ilimitadas que se encogen como en el navegador de CanaryOS, botón + siempre visible","⏱Contador de horas de uso en Configuración, sigue sumando aunque cierres el navegador","No ofrece actualizaciones Linux: solo instalador Windows"]],
+["1.4.9","23 dic 2026",["⏱Contador de horas de uso en Configuración, persistente entre sesiones y actualizaciones","Bloqueador YouTube ninja sin anuncios ni detección","Carpeta de descargas abre de verdad"]],
+["1.4.8","21 dic 2026",["Error: en pantalla grande la barra de arriba no se ocultaba sobre YouTube","Arreglo: en pantalla completa (vídeo o F11) la barra se oculta; reaparece al mover el ratón arriba y Esc sale"]],
 ["1.4.7","21 dic 2026",["Instalador gráfico con imagen, Siguiente, términos y barra de progreso","Recuerda ventana maximizada / pantalla completa"]],
 ["1.4.6","21 dic 2026",["Logo nuevo transparente también en el Escritorio","Caché de iconos refrescada"]],
 ["1.4.5","20 dic 2026",["Google como buscador, fuera DuckDuckGo","Logo sin esquinas blancas"]],
@@ -242,26 +257,27 @@ windows:{descarga:{texto:"⬇️ Descargar Canary Navegador Windows 1.5.4",detal
 ["1.1.0","20 dic 2026",["Borrar historial, descargas y configuración","Separar pestañas y bloqueador de anuncios"]],
 ["1.0.1","20 dic 2026",["Panel de historial ya no queda tapado"]]
 ]},
-android:{descarga:{texto:"⬇️ Descargar Canary Navegador Android 1.1.0 (APK)",detalle:"APK · descarga directa · Android pedirá confirmar la instalación fuera de Play Store",url:"https://drive.usercontent.google.com/download?id=1GMip-cMldzGsege5j_LrCwnT6xBlDXit&export=download&confirm=t"},actual:"1.1.0",nota:"Igual que Windows 1.5.2: barra visible en horizontal, YouTube sin corte, WhatsApp Web y reloj de Canarias.",versiones:[
-["1.1.0","23 dic 2026",["📱 En horizontal la barra de arriba se ve igual que en vertical, sin cortar el vídeo","▶️ YouTube sin corte: en YouTube no se corta red; anuncio con «Saltar» se salta y sin botón pasa silenciado","💬 WhatsApp Web con agente de escritorio solo para web.whatsapp.com","⏱️ Tiempo de uso solo activo en Configuración (en incógnito no cuenta)","🕶️ Incógnito en Configuración y ⭐ favoritos plegables","🕐 Reloj hora Canarias en la barra y bajo el título de inicio"]],
-["1.0.9","22 dic 2026",["🎵 La música en segundo plano ya no se para: vigilante cada 2 segundos y reanuda si YouTube pausa al salir","🔔 Sesión multimedia del sistema en la notificación: pausar y reanudar desde ahí sí funciona","🔋 En Configuración, «Música en segundo plano» ayuda a poner la batería sin restricciones"]],
-["1.0.8","21 dic 2026",["❌ Error: la música de YouTube no seguía en segundo plano","✅ Arreglado: el servicio ya no roba el foco de audio, si YouTube pausa al salir se reanuda solo y el proceso no baja de prioridad al ocultarse","❌ Error: a los vídeos de YouTube les costaba ponerse","✅ Arreglado: carga más ligera (caché, agente limpio y scripts más ligeros)"]],
+android:{descarga:{texto:"<svg class="ic" aria-hidden="true"><use href="#i-descargar"/></svg> Descargar Canary Navegador Android 1.1.0 (APK)",detalle:"APK · descarga directa · Android pedirá confirmar la instalación fuera de Play Store",url:"https://drive.usercontent.google.com/download?id=1GMip-cMldzGsege5j_LrCwnT6xBlDXit&export=download&confirm=t"},actual:"1.1.0",nota:"Igual que Windows 1.5.2: barra visible en horizontal, YouTube sin corte, WhatsApp Web y reloj de Canarias.",versiones:[
+["1.1.0","23 dic 2026",["En horizontal la barra de arriba se ve igual que en vertical, sin cortar el vídeo","▶YouTube sin corte: en YouTube no se corta red; anuncio con «Saltar» se salta y sin botón pasa silenciado","WhatsApp Web con agente de escritorio solo para web.whatsapp.com","⏱Tiempo de uso solo activo en Configuración (en incógnito no cuenta)","Incógnito en Configuración y favoritos plegables","Reloj hora Canarias en la barra y bajo el título de inicio"]],
+["1.0.9","22 dic 2026",["La música en segundo plano ya no se para: vigilante cada 2 segundos y reanuda si YouTube pausa al salir","Sesión multimedia del sistema en la notificación: pausar y reanudar desde ahí sí funciona","En Configuración, «Música en segundo plano» ayuda a poner la batería sin restricciones"]],
+["1.0.8","21 dic 2026",["Error: la música de YouTube no seguía en segundo plano","Arreglado: el servicio ya no roba el foco de audio, si YouTube pausa al salir se reanuda solo y el proceso no baja de prioridad al ocultarse","Error: a los vídeos de YouTube les costaba ponerse","Arreglado: carga más ligera (caché, agente limpio y scripts más ligeros)"]],
 ["1.0.7","21 dic 2026",["Música en segundo plano con control en la notificación","Las pestañas se cierran al cerrar la app","YouTube ajustado a la pantalla en horizontal"]],
 ["1.0.6","21 dic 2026",["Barra compacta en horizontal, página a ancho completo"]],
 ["1.0.5","21 dic 2026",["Pestañas múltiples: abrir, cambiar y cerrar","Botón con el número de pestañas"]],
 ["1.0.4","21 dic 2026",["Logo grande en el instalador y al abrir la app"]],
-["1.0.3","21 dic 2026",["Arreglado el cierre al abrir","Botón ⬆ de actualizar visible y aviso cuando hay versión nueva"]],
+["1.0.3","21 dic 2026",["Arreglado el cierre al abrir","Botón de actualizar visible y aviso cuando hay versión nueva"]],
 ["1.0.2","21 dic 2026",["YouTube a pantalla completa girando solo a horizontal","Actualización automática desde GitHub"]],
 ["1.0.1","21 dic 2026",["Versión intermedia del ajuste de pantalla completa"]],
 ["1.0.0","21 dic 2026",["Primera versión para Android, ligera con WebView Chromium","Google, favoritos con estrella, historial, descargas e incógnito","Bloqueador de anuncios y JavaScript activo de fábrica"]]
 ]},
-linux:{descarga:{texto:"⬇️ Descargar Canary Navegador Linux 1.0.5",detalle:"Paquete Linux · descarga directa",url:"https://drive.usercontent.google.com/download?id=1WiQVGR04spBTvAKJswxU8ETDT3XW1Jvl&export=download&confirm=t"},actual:"1.0.5",nota:"Arreglo del bucle de actualización (hace falta CanaryOS Lite 1.0.4 primero). Igual que Windows 1.5.4: vuelta a la identificación anterior para que YouTube no se corte. Ojo: WhatsApp Web puede volver a rechazar; prioridad vídeos.",versiones:[
-["1.0.5","24 dic 2026",["🔁 Arreglo del bucle al instalar la 1.0.4: se descargaba, pero al reiniciar arrancaba el navegador del sistema y volvía a ofrecer la misma actualización","🌐 Ahora al arrancar se carga el paquete actualizado más nuevo; el reinicio de instalación ya entra en la versión nueva","🛟 Desde CanaryOS 1.0.3 hace falta primero CanaryOS Lite 1.0.4 de rescate, que trae esta 1.0.5 dentro","▶️ Todo lo de la 1.0.4: identificación anterior para YouTube y limpieza única de sesión"]],
-["1.0.4","23 dic 2026",["▶️ YouTube: vuelta a la identificación anterior, la que no se cortaba en el anuncio (igual que Windows 1.5.4)","⚠️ WhatsApp Web puede volver a rechazar el navegador: decisión de Sergio, prioridad vídeos","🧹 Limpieza única de la sesión de YouTube al primer arranque (puede pedir iniciar sesión otra vez)","🔧 Todo lo de la 1.0.3: actualizador arreglado, uso solo activo, reloj Canarias e incógnito en Ajustes"]],
-["1.0.3","23 dic 2026",["🔧 Actualizador arreglado: ya no rechaza los paquetes con «no trae un app.asar válido» (Electron trataba app.asar como carpeta virtual)","📦 Desde la 1.0.2 instalada (que llevaba el navegador 1.0.1) se llega actualizando CanaryOS Lite a 1.0.3 de rescate, que trae esta 1.0.3 dentro","🌐 Todo lo de la 1.0.2: WhatsApp Web, uso solo activo, reloj Canarias, incógnito en Ajustes, favoritos plegables y YouTube sin corte"]],
-["1.0.2","23 dic 2026",["💬 WhatsApp Web: agente Chrome puro, sin Electron ni Canary","⏱️ Tiempo de uso solo cuando estás usando el navegador","🕶️ Incógnito en Ajustes y ⭐ favoritos plegables","🕐 Reloj hora Canarias en la barra y bajo el título de inicio","▶️ YouTube sin tocar: ni red ni script; los anuncios pasan como en Chrome para que el vídeo no se corte"]],
-["1.0.1","23 dic 2026",["📋 Copiar texto seleccionado con clic derecho sin ir atrás","🖱️ El menú sale justo donde pulsas"]],
-["1.0.0","22 dic 2026",["🌐 Primera version Linux con los mismos ajustes","🥷 Bloqueador YouTube ninja","📁 Carpeta de descargas abre de verdad (Thunar)","🔄 Se actualiza solo desde canaryos-navegador-linux, sin esperar a CanaryOS"]]
+linux:{descarga:{texto:"<svg class="ic" aria-hidden="true"><use href="#i-descargar"/></svg> Descargar Canary Navegador Linux 1.0.6",detalle:"Paquete Linux · descarga directa",url:"https://drive.usercontent.google.com/download?id=1XVoezI6IwNxXpFaIB1qd_WBUGaH9nqIH&export=download&confirm=t"},actual:"1.0.6",nota:"Iconos SVG propios en Configuración, reloj de Canarias y descargas: ya no salen cuadraditos vacíos en CanaryOS. Incluye el arreglo del bucle de la 1.0.5 (hace falta CanaryOS Lite 1.0.4 primero). Igual que Windows 1.5.4: vuelta a la identificación anterior para que YouTube no se corte. Ojo: WhatsApp Web puede volver a rechazar; prioridad vídeos.",versiones:[
+["1.0.6","24 dic 2026",["Iconos SVG propios en Configuración (Favoritos, Borrar historial/caché, Modo incógnito, Tiempo de uso, Actualizar), reloj de Canarias de inicio y descargas","Sin emojis en la interfaz: ya no salen cuadraditos vacíos en CanaryOS, que no trae fuente de emoji","Incluye todo lo de la 1.0.5: arreglo del bucle de actualización e identificación anterior para que YouTube no se corte"]],
+["1.0.5","24 dic 2026",["Arreglo del bucle al instalar la 1.0.4: se descargaba, pero al reiniciar arrancaba el navegador del sistema y volvía a ofrecer la misma actualización","Ahora al arrancar se carga el paquete actualizado más nuevo; el reinicio de instalación ya entra en la versión nueva","Desde CanaryOS 1.0.3 hace falta primero CanaryOS Lite 1.0.4 de rescate, que trae esta 1.0.5 dentro","▶Todo lo de la 1.0.4: identificación anterior para YouTube y limpieza única de sesión"]],
+["1.0.4","23 dic 2026",["▶YouTube: vuelta a la identificación anterior, la que no se cortaba en el anuncio (igual que Windows 1.5.4)","WhatsApp Web puede volver a rechazar el navegador: decisión de Sergio, prioridad vídeos","Limpieza única de la sesión de YouTube al primer arranque (puede pedir iniciar sesión otra vez)","Todo lo de la 1.0.3: actualizador arreglado, uso solo activo, reloj Canarias e incógnito en Ajustes"]],
+["1.0.3","23 dic 2026",["Actualizador arreglado: ya no rechaza los paquetes con «no trae un app.asar válido» (Electron trataba app.asar como carpeta virtual)","Desde la 1.0.2 instalada (que llevaba el navegador 1.0.1) se llega actualizando CanaryOS Lite a 1.0.3 de rescate, que trae esta 1.0.3 dentro","Todo lo de la 1.0.2: WhatsApp Web, uso solo activo, reloj Canarias, incógnito en Ajustes, favoritos plegables y YouTube sin corte"]],
+["1.0.2","23 dic 2026",["WhatsApp Web: agente Chrome puro, sin Electron ni Canary","⏱Tiempo de uso solo cuando estás usando el navegador","Incógnito en Ajustes y favoritos plegables","Reloj hora Canarias en la barra y bajo el título de inicio","▶YouTube sin tocar: ni red ni script; los anuncios pasan como en Chrome para que el vídeo no se corte"]],
+["1.0.1","23 dic 2026",["Copiar texto seleccionado con clic derecho sin ir atrás","El menú sale justo donde pulsas"]],
+["1.0.0","22 dic 2026",["Primera version Linux con los mismos ajustes","Bloqueador YouTube ninja","Carpeta de descargas abre de verdad (Thunar)","Se actualiza solo desde canaryos-navegador-linux, sin esperar a CanaryOS"]]
 ]}};
 const main=document.getElementById('contenido');
 function tarjetaVersion(v){
@@ -270,7 +286,7 @@ function tarjetaVersion(v){
 function pintar(clave){
  const d=DATOS[clave];
  const anteriores=d.versiones.slice(1);
- main.innerHTML='<div class="actual">✅ Versión actual: '+d.actual+'<small>'+d.nota+'</small></div>'+
+ main.innerHTML='<div class="actual"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Versión actual: '+d.actual+'<small>'+d.nota+'</small></div>'+
  (d.descarga?'<a class="descarga" download rel="noreferrer" referrerpolicy="no-referrer" href="'+d.descarga.url+'">'+d.descarga.texto+'<small>'+d.descarga.detalle+'</small></a>':'')+
  tarjetaVersion(d.versiones[0])+
  (anteriores.length?
@@ -298,12 +314,12 @@ function alternarMusica(){
  if(!reproductor.classList.contains('oculto')){
   reproductor.innerHTML='';
   reproductor.classList.add('oculto');
-  botonMusica.textContent='🎄 Música de Navidad: mostrar';
+  botonMusica.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-arbol"/></svg> Música de Navidad: mostrar';
   botonMusica.classList.remove('activo');botonMusica.setAttribute('aria-pressed','false');
  }else{
   reproductor.innerHTML=HTML_REPRODUCTOR;
   reproductor.classList.remove('oculto');
-  botonMusica.textContent='🔇 Música de Navidad: ocultar';
+  botonMusica.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-arbol"/></svg> Música de Navidad: ocultar';
   botonMusica.classList.add('activo');botonMusica.setAttribute('aria-pressed','true');
  }
 }
@@ -326,12 +342,12 @@ const barraMenu=document.getElementById('barra-menu');
 hamburguesa.addEventListener('click',()=>{
  const abierto=barraMenu.classList.toggle('abierto');
  hamburguesa.setAttribute('aria-expanded',abierto);
- hamburguesa.textContent=abierto?'✕':'☰';
+ hamburguesa.innerHTML=abierto?'':'<svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>';
 });
 </script>
 
 <script>
-document.getElementById('form-buzon').addEventListener('submit',async function(e){e.preventDefault();const f=e.target,est=document.getElementById('buzon-estado'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';est.textContent='';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();est.style.color='#137333';est.textContent='✅ ¡Gracias! Mensaje enviado al buzón.';}catch(err){est.style.color='#b3261e';est.textContent='❌ No se pudo enviar. Inténtalo otra vez.';}btn.disabled=false;btn.textContent='✍️ Enviar al buzón';});
+document.getElementById('form-buzon').addEventListener('submit',async function(e){e.preventDefault();const f=e.target,est=document.getElementById('buzon-estado'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';est.textContent='';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();est.style.color='#137333';est.textContent='¡Gracias! Mensaje enviado al buzón.';}catch(err){est.style.color='#b3261e';est.textContent='No se pudo enviar. Inténtalo otra vez.';}btn.disabled=false;btn.textContent='Enviar al buzón';});
 </script>
 </body>
 </html>
