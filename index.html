@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- version-web: beta7-botones-inline-2026-12-25-2337 -->
 <!-- CSP en meta: GitHub Pages no permite cabeceras propias.
      frame-ancestors/X-Frame-Options/HSTS/Permissions-Policy no funcionan en meta.
      'unsafe-inline' sigue haciendo falta por el CSS/JS en el mismo archivo;
@@ -392,6 +396,7 @@ function tarjetaVersion(v){
  return sec;
 }
 function pintar(clave){
+ const ESTILO_BOTON='display:block;text-align:center;background:#ffd400;color:#06265c;border:3px solid #fff;border-radius:999px;padding:15px 22px;margin:0 auto 10px;max-width:760px;font-size:1.05rem;font-weight:900;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32)';
  const d=DATOS[clave],main=$('contenido');
  main.textContent='';
  const actual=elemento('div','actual','Versión actual: '+d.actual);
@@ -401,7 +406,7 @@ function pintar(clave){
  if(d.imagen){const img=document.createElement('img');img.className='cartel-beta';img.src=d.imagen;img.alt=d.imagenAlt||'';img.loading='lazy';main.appendChild(img);}
  if(d.descarga){
   const a=elemento('a','descarga',d.descarga.texto);
-  a.href=d.descarga.url;a.rel='noreferrer';a.referrerPolicy='no-referrer';
+  a.style.cssText=ESTILO_BOTON;a.href=d.descarga.url;a.rel='noreferrer';a.referrerPolicy='no-referrer';
   a.appendChild(elemento('small',null,d.descarga.detalle));
   main.appendChild(a);
   const huella=elemento('p','huella');
@@ -413,8 +418,8 @@ function pintar(clave){
   }
   main.appendChild(huella);
  }
- if(d.enlaceExtra){const a2=elemento('a','descarga descarga-extra',d.enlaceExtra.texto);a2.href=d.enlaceExtra.url;a2.rel='noreferrer';a2.referrerPolicy='no-referrer';main.appendChild(a2);}
-  if(d.descargasExtra){const p3=elemento('p','huella','ISO completa en partes: descarga las 4 partes y el archivo UNIR, ponlos todos en la misma carpeta y abre el archivo UNIR para juntar la ISO.');main.appendChild(p3);d.descargasExtra.forEach(function(x){const a4=elemento('a','descarga descarga-extra',x.texto);a4.href=x.url;a4.rel='noreferrer';a4.referrerPolicy='no-referrer';main.appendChild(a4);});}
+ if(d.enlaceExtra){const a2=elemento('a','descarga descarga-extra',d.enlaceExtra.texto);a2.style.cssText=ESTILO_BOTON;a2.href=d.enlaceExtra.url;a2.rel='noreferrer';a2.referrerPolicy='no-referrer';main.appendChild(a2);}
+  if(d.descargasExtra){const p3=elemento('p','huella','ISO completa en partes: descarga las 4 partes y el archivo UNIR, ponlos todos en la misma carpeta y abre el archivo UNIR para juntar la ISO.');main.appendChild(p3);d.descargasExtra.forEach(function(x){const a4=elemento('a','descarga descarga-extra',x.texto);a4.style.cssText=ESTILO_BOTON;a4.href=x.url;a4.rel='noreferrer';a4.referrerPolicy='no-referrer';main.appendChild(a4);});}
  if(d.versiones.length)main.appendChild(tarjetaVersion(d.versiones[0]));
  const anteriores=d.versiones.slice(1);
  if(anteriores.length){
