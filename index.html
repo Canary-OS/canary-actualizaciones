@@ -48,6 +48,8 @@ main{max-width:920px;margin:0 auto;padding:18px 16px 8px}
 .version{background:rgba(10,47,110,.88);border:1px solid rgba(255,212,0,.35);border-left:8px solid var(--amarillo);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .version h2{margin:0 0 4px;font-size:1.45rem}.version h2 span{color:var(--amarillo)}
 .fecha{color:var(--suave);font-size:.92rem;margin-bottom:10px}
+#ver-mas{display:block;margin:4px auto 18px;border:2px solid var(--amarillo);background:rgba(2,18,51,.65);color:#fff;padding:11px 22px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+#ver-mas:hover{background:var(--amarillo);color:#06265c}
 .version ul{list-style:none;margin:0;padding-left:4px;line-height:1.55}
 .version li{margin:4px 0}
 .version li::before{content:"•";color:var(--amarillo);font-weight:900;margin-right:8px}
@@ -377,7 +379,25 @@ function pintar(clave){
   }
   main.appendChild(huella);
  }
- d.versiones.forEach(v=>main.appendChild(tarjetaVersion(v)));
+ if(d.versiones.length)main.appendChild(tarjetaVersion(d.versiones[0]));
+ const anteriores=d.versiones.slice(1);
+ if(anteriores.length){
+  const btn=elemento('button',null,'Ver más versiones ('+anteriores.length+' anteriores)');
+  btn.id='ver-mas';btn.type='button';
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls','versiones-anteriores');
+  const caja=elemento('div','oculto');
+  caja.id='versiones-anteriores';
+  anteriores.forEach(v=>caja.appendChild(tarjetaVersion(v)));
+  btn.addEventListener('click',()=>{
+   const abierto=caja.classList.toggle('oculto')===false;
+   btn.setAttribute('aria-expanded',String(abierto));
+   btn.textContent=abierto?'Ocultar versiones anteriores':
+    'Ver más versiones ('+anteriores.length+' anteriores)';
+  });
+  main.appendChild(btn);
+  main.appendChild(caja);
+ }
  document.querySelectorAll('nav button[data-tab]').forEach(b=>{
   const activo=b.dataset.tab===clave;
   b.classList.toggle('activo',activo);
