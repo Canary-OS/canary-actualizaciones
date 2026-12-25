@@ -42,6 +42,10 @@ main{max-width:920px;margin:0 auto;padding:18px 16px 8px}
 .actual small{display:block;font-weight:600;margin-top:4px}
 .descarga{display:block;text-align:center;background:var(--amarillo);color:#06265c;border:3px solid #fff;border-radius:999px;padding:15px 22px;margin:0 auto 10px;font-size:1.12rem;font-weight:900;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32)}
 .descarga:hover{background:#ffe766}
+.descarga:visited{color:#06265c}
+.descarga:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.descarga-extra{max-width:760px;font-size:1.05rem}
+main a.descarga{color:#06265c;text-decoration:none}
 .descarga small{display:block;font-size:.88rem;font-weight:700;margin-top:3px}
 .huella{max-width:760px;margin:0 auto 22px;text-align:center;color:var(--suave);font-size:.82rem;word-break:break-all}
 .huella code{color:#fff}
@@ -409,8 +413,8 @@ function pintar(clave){
   }
   main.appendChild(huella);
  }
- if(d.enlaceExtra){const p2=elemento('p','huella');const a2=elemento('a',null,d.enlaceExtra.texto);a2.href=d.enlaceExtra.url;a2.rel='noreferrer';a2.referrerPolicy='no-referrer';p2.appendChild(a2);main.appendChild(p2);}
-  if(d.descargasExtra){const p3=elemento('p','huella','ISO completa en partes: descarga las 4 partes y el archivo UNIR, ponlos todos en la misma carpeta y abre UNIR-ISO-BETA6.bat para juntar la ISO.');main.appendChild(p3);d.descargasExtra.forEach(function(x){const p4=elemento('p','huella');const a4=elemento('a',null,x.texto);a4.href=x.url;a4.rel='noreferrer';a4.referrerPolicy='no-referrer';p4.appendChild(a4);main.appendChild(p4);});}
+ if(d.enlaceExtra){const a2=elemento('a','descarga descarga-extra',d.enlaceExtra.texto);a2.href=d.enlaceExtra.url;a2.rel='noreferrer';a2.referrerPolicy='no-referrer';main.appendChild(a2);}
+  if(d.descargasExtra){const p3=elemento('p','huella','ISO completa en partes: descarga las 4 partes y el archivo UNIR, ponlos todos en la misma carpeta y abre el archivo UNIR para juntar la ISO.');main.appendChild(p3);d.descargasExtra.forEach(function(x){const a4=elemento('a','descarga descarga-extra',x.texto);a4.href=x.url;a4.rel='noreferrer';a4.referrerPolicy='no-referrer';main.appendChild(a4);});}
  if(d.versiones.length)main.appendChild(tarjetaVersion(d.versiones[0]));
  const anteriores=d.versiones.slice(1);
  if(anteriores.length){
