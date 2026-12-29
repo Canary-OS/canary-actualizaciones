@@ -191,7 +191,7 @@ function programarAvisos(){
 function disparar(av){
   const txt=`La ${D.rutas[av.ruta][0]} → ${D.destinos[av.dest]} sale a las ${hhmm(av.min)} de ${D.paradas[av.parada][0]} (horario programado).`;
   if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker.controller)
-    navigator.serviceWorker.ready.then(r=>r.showNotification('🔔 Canary Transit',{body:txt,icon:'iconos/icon-192.png'}));
+    navigator.serviceWorker.ready.then(r=>r.showNotification('🔔 Canary Transit',{body:txt,icon:'iconos/icono.svg'}));
   else alert('🔔 '+txt);
 }
 function pintarAvisos(){
