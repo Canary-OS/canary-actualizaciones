@@ -60,6 +60,24 @@ h2{font-size:19px;margin:20px 2px 8px}h3{font-size:17px;margin:18px 2px 8px}h4{m
 footer{color:#9DB4D8;font-size:13px;line-height:1.55;margin:26px 2px 0}
 #nav{position:fixed;left:0;right:0;bottom:0;background:rgba(4,18,46,.97);border-top:1px solid #1B3A6B;
  display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-#nav button{flex:1;background:none;border:none;color:#9DB4D8;font-size:23px;padding:9px 0 7px;cursor:pointer}
-#nav button span{display:block;font-size:13px;font-weight:700;margin-top:2px}
+#nav button{flex:1;background:none;border:none;color:#9DB4D8;font-size:21px;padding:7px 0 7px;cursor:pointer;min-width:0}
+#nav button i{font-style:normal;display:inline-block;padding:2px 14px;border-radius:999px;line-height:1.25}
+#nav button span{display:block;font-size:12px;font-weight:700;margin-top:2px;white-space:nowrap}
 #nav button.sel{color:#FFD400}
+#nav button.sel i{background:#FFD400}
+
+.buscador-falso{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#0A1E42;
+ border:1px solid #1B3A6B;color:#9DB4D8;border-radius:18px;padding:8px 8px 8px 16px;font-size:16px;cursor:pointer;margin:6px 0}
+.buscador-falso .lupa{color:#FFD400;font-size:20px}
+.buscador-falso .texto{flex:1}
+.buscador-falso .filtros{background:#FFD400;color:#04122E;border-radius:14px;width:44px;height:44px;
+ display:flex;align-items:center;justify-content:center;font-size:20px}
+.cabecera-seccion{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;
+ border:none;color:#F4F7FF;font-size:19px;font-weight:800;padding:14px 2px 4px;cursor:pointer;text-align:left}
+.cabecera-seccion .ver{color:#FFD400;font-size:22px}
+.linea-exacta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#FFD400;
+ color:#04122E;border:none;border-radius:18px;padding:18px;margin:10px 0;cursor:pointer}
+.linea-exacta .icono{font-size:30px}
+.linea-exacta b{font-size:20px;display:block}
+.linea-exacta small{font-size:14px;display:block;margin-top:2px}
+.linea-exacta .flecha{margin-left:auto;font-size:26px;font-weight:800}

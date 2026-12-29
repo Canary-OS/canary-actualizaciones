@@ -3,7 +3,8 @@
    Datos GTFS oficiales TITSA + Metropolitano de Tenerife (CC-BY, Cabildo).
    Sin tiempo real: horarios programados y tranvía por frecuencia. */
 const $=s=>document.querySelector(s);
-let D=null, porParada=new Map(), vista='inicio', paradaActual=null, rutaActual=null;
+let D=null, porParada=new Map(), vista='inicio', pestana='inicio', paradaActual=null, rutaActual=null;
+let historial=[]; /* volver como Android: pantalla anterior, salir solo desde Inicio */
 let favs=JSON.parse(localStorage.getItem('ct-favs')||'[]');
 let avisos=JSON.parse(localStorage.getItem('ct-avisos')||'[]');
 let horaMarcada=null, minutosAviso=15, miPos=null;
@@ -61,25 +62,55 @@ function tarjetaParada(pi,extra=''){
     <span class="t-detalle">${detalle||'horario programado'} ${extra}</span></button>`;
 }
 function pintarInicio(){
-  vista='inicio'; $('#titulo').textContent='Canary Transit';
-  let h=`<div class="buscador"><input id="buscar" type="search" placeholder="Busca parada o línea (ej. 360)" autocomplete="off"></div>
-  <div id="resultados"></div>`;
-  if(favs.length) h+=`<h2>★ Mis favoritas</h2>`+favs.map(pi=>tarjetaParada(pi)).join('');
-  h+=`<h2>Paradas cercanas</h2><button class="btn" onclick="cercanas()">📍 Usar mi ubicación</button><div id="cercanas"></div>
+  vista='inicio'; pestana='inicio'; $('#titulo').textContent='Canary Transit';
+  let h=`<button class="buscador-falso" onclick="aPestana('paradas')">
+    <span class="lupa">🔍</span><span class="texto">Buscar parada, línea o destino</span>
+    <span class="filtros">⚙️</span></button>`;
+  if(favs.length) h+=`<button class="cabecera-seccion" onclick="aPestana('favoritos')">Paradas favoritas<span class="ver">›</span></button>`
+    +favs.map(pi=>tarjetaParada(pi)).join('');
+  h+=`<button class="cabecera-seccion" onclick="aPestana('mapa')">Paradas cercanas<span class="ver">›</span></button>
+  <button class="btn" onclick="cercanas()">📍 Usar mi ubicación</button><div id="cercanas"></div>
   <p class="nota">Horarios programados oficiales de TITSA. Tranvía por frecuencia publicada (fuente caducada el 15-07-2025). Posición estimada por horario, no GPS en tiempo real.</p>`;
   $('#contenido').innerHTML=h;
-  $('#buscar').addEventListener('input',e=>buscar(e.target.value));
+  pintarNav();
+}
+/* ---------- Paradas (buscador, como Android) ---------- */
+function pintarParadas(){
+  vista='paradas'; pestana='paradas'; $('#titulo').textContent='Paradas';
+  $('#contenido').innerHTML=`<div class="buscador"><input id="buscar" type="search"
+    placeholder="Buscar parada, línea o destino" autocomplete="off"></div>
+    <div id="resultados"></div>
+    <p class="nota">Escribe una línea, por ejemplo 360, y verás solo sus paradas en orden de recorrido.</p>`;
+  const inp=$('#buscar');
+  inp.addEventListener('input',e=>buscar(e.target.value));
+  pintarNav();
+}
+function pintarFavoritos(){
+  vista='favoritos'; pestana='favoritos'; $('#titulo').textContent='Paradas favoritas';
+  $('#contenido').innerHTML=favs.length
+    ? favs.map(pi=>tarjetaParada(pi)).join('')
+    : '<p class="nota">Todavía no tienes favoritas. Toca una parada en el mapa o ábrela y pulsa la estrella.</p>';
   pintarNav();
 }
 function buscar(q){
-  q=norm(q.trim()); const box=$('#resultados'); if(q.length<2){box.innerHTML='';return;}
-  let h='';
-  const rutas=D.rutas.map((r,i)=>[r,i]).filter(([r])=>norm(r[0])===q||norm(r[0]).startsWith(q)||norm(r[1]).includes(q)).slice(0,8);
-  if(rutas.length) h+='<h2>Líneas</h2>'+rutas.map(([r,i])=>
-    `<button class="tarjeta" onclick="abrirRuta(${i})"><span class="t-nombre">${chipRuta(i)} ${esc(r[1])}</span></button>`).join('');
-  const pars=D.paradas.map((p,i)=>[p,i]).filter(([p])=>norm(p[0]).includes(q)).slice(0,15);
-  if(pars.length) h+='<h2>Paradas</h2>'+pars.map(([,i])=>tarjetaParada(i)).join('');
-  box.innerHTML=h||'<p class="nota">Sin resultados.</p>';
+  const crudo=q.trim(); q=norm(crudo); const box=$('#resultados');
+  if(!q){box.innerHTML='';return;}
+  const exacta=D.rutas.findIndex(r=>r[0]===crudo);
+  if(exacta>=0){ const r=D.rutas[exacta];
+    box.innerHTML=`<button class="linea-exacta" onclick="abrirRuta(${exacta})">
+      <span class="icono">${r[3]===1?'🚊':'🚍'}</span>
+      <span><b>Línea ${esc(r[0])}</b><small>Solo las paradas de esta guagua, en orden de recorrido</small></span>
+      <span class="flecha">›</span></button>`;
+    return;
+  }
+  if(q.length<2){box.innerHTML='';return;}
+  const pars=D.paradas.map((p,i)=>[p,i]).filter(([p,i])=>
+    norm(p[0]).includes(q)||
+    (porParada.get(i)||[]).some(([pat])=>{const pp=D.patrones[pat];
+      return norm(D.rutas[pp[0]][0]).includes(q)||norm(D.destinos[pp[1]]).includes(q);})
+  ).slice(0,30);
+  box.innerHTML=pars.length?pars.map(([,i])=>tarjetaParada(i)).join('')
+    :`<p class="nota">Sin resultados para «${esc(crudo)}».</p>`;
 }
 function cercanas(){
   const box=$('#cercanas'); box.innerHTML='<p class="nota">Buscando tu ubicación…</p>';
@@ -88,15 +119,16 @@ function cercanas(){
     const dist=p=>{const dy=(p[1]/1e5-miPos[0])*111320,dx=(p[2]/1e5-miPos[1])*102000;return Math.hypot(dx,dy);};
     const cerca=D.paradas.map((p,i)=>[dist(p),i]).sort((a,b)=>a[0]-b[0]).slice(0,10);
     box.innerHTML=cerca.map(([d,i])=>tarjetaParada(i,'· a '+(d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km'))).join('');
-  },()=>{box.innerHTML='<p class="nota">Sin permiso de ubicación. Busca tu parada arriba.</p>';},{timeout:10000});
+  },()=>{box.innerHTML='<p class="nota">Sin permiso de ubicación. Busca tu parada a mano en la pestaña Paradas.</p>';},{timeout:10000});
 }
 
 /* ---------- Ficha de parada ---------- */
-function abrirParada(pi){
+function abrirParada(pi,empujar=true){
+  if(empujar)historial.push({vista,parada:paradaActual,ruta:rutaActual});
   paradaActual=pi; horaMarcada=null; vista='parada';
   const p=D.paradas[pi], a=ahoraCanarias();
   $('#titulo').textContent=p[0];
-  let h=`<button class="volver" onclick="pintarInicio()">← Volver</button>
+  let h=`<button class="volver" onclick="volver()">← Volver</button>
   <div class="ficha-cab"><h2>${p[3]===1?'🚊':'🚍'} ${esc(p[0])}</h2>
   <button class="fav" onclick="toggleFav(${pi})" aria-label="Favorita">${favs.includes(pi)?'★':'☆'}</button></div>`;
   if(p[3]===1){
@@ -126,9 +158,9 @@ function abrirParada(pi){
   h+=`<button class="btn" onclick="verEnMapa(${pi})">🗺️ Ver en el mapa</button>`;
   $('#contenido').innerHTML=h; pintarNav(); window.scrollTo(0,0);
 }
-function toggleFav(pi){ favs=favs.includes(pi)?favs.filter(x=>x!==pi):[...favs,pi]; guardar(); abrirParada(pi); }
+function toggleFav(pi){ favs=favs.includes(pi)?favs.filter(x=>x!==pi):[...favs,pi]; guardar(); abrirParada(pi,false); }
 function marcarHora(abs,ruta,dest,min){
-  horaMarcada={abs,ruta,dest,min}; minutosAviso=15; abrirParada(paradaActual);
+  horaMarcada={abs,ruta,dest,min}; minutosAviso=15; abrirParada(paradaActual,false);
   const a=ahoraCanarias();
   $('#panel-aviso').innerHTML=`<div class="panel">
     <b>${chipRuta(ruta)} → ${esc(D.destinos[dest])} · ${hhmm(min)}</b>
@@ -149,7 +181,7 @@ async function crearAviso(){
   guardar(); programarAvisos();
   if('Notification' in window && Notification.permission==='default'){ try{await Notification.requestPermission();}catch(e){} }
   alert(`Aviso creado: la ${D.rutas[horaMarcada.ruta][0]} de las ${hhmm(horaMarcada.min)}, te aviso a las ${hhmm(abs-minutosAviso)} (${minutosAviso} min antes, horario programado).`);
-  abrirParada(paradaActual);
+  abrirParada(paradaActual,false);
 }
 function programarAvisos(){
   const a=ahoraCanarias();
@@ -159,28 +191,30 @@ function programarAvisos(){
 function disparar(av){
   const txt=`La ${D.rutas[av.ruta][0]} → ${D.destinos[av.dest]} sale a las ${hhmm(av.min)} de ${D.paradas[av.parada][0]} (horario programado).`;
   if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker.controller)
-    navigator.serviceWorker.ready.then(r=>r.showNotification('🔔 Canary Transit',{body:txt,icon:'iconos/icono.svg'}));
+    navigator.serviceWorker.ready.then(r=>r.showNotification('🔔 Canary Transit',{body:txt,icon:'iconos/icon-192.png'}));
   else alert('🔔 '+txt);
 }
 function pintarAvisos(){
-  vista='avisos'; $('#titulo').textContent='Mis avisos';
+  vista='avisos'; pestana='avisos'; $('#titulo').textContent='Avisos';
   const a=ahoraCanarias();
   avisos=avisos.filter(av=>av.abs>=a.abs-1440); guardar();
-  let h=avisos.length?avisos.slice().sort((x,y)=>x.abs-y.abs).map((av,i)=>
+  let h='<p class="nota">Los avisos son locales, sin cuentas y sin que nada salga del móvil. Marca una hora en el horario de tu parada y te aviso antes para salir de casa.</p>';
+  h+=avisos.length?avisos.slice().sort((x,y)=>x.abs-y.abs).map((av,i)=>
     `<div class="tarjeta aviso">${chipRuta(av.ruta)} <b>${hhmm(av.min)}</b> → ${esc(D.destinos[av.dest])}
      <span class="t-detalle">${esc(D.paradas[av.parada][0])} · aviso a las ${hhmm(av.abs-av.antes)} (${av.antes} min antes) · horario programado</span>
      <button class="cancelar" onclick="cancelarAviso(${avisos.indexOf(av)})">Cancelar</button></div>`).join('')
-    :'<p class="nota">Todavía no tienes avisos. Abre una parada, toca una hora del horario y crea el primero.</p>';
+    :'<p class="nota">Sin avisos todavía. Abre tu parada, toca la hora que quieras en su horario y elige 5, 10, 15 o 30 min antes.</p>';
   h+='<p class="nota">En iPhone, para que el aviso pueda sonar: añade Canary Transit a la pantalla de inicio y acepta las notificaciones. Con la app cerrada del todo, iOS no deja avisar sin servidor.</p>';
   $('#contenido').innerHTML=h; pintarNav();
 }
 function cancelarAviso(i){ avisos.splice(i,1); guardar(); pintarAvisos(); }
 
 /* ---------- Línea ---------- */
-function abrirRuta(ri){
+function abrirRuta(ri,empujar=true){
+  if(empujar)historial.push({vista,parada:paradaActual,ruta:rutaActual});
   rutaActual=ri; vista='ruta'; const r=D.rutas[ri];
   $('#titulo').textContent='Línea '+r[0];
-  let h=`<button class="volver" onclick="pintarInicio()">← Volver</button><h2>${chipRuta(ri)} ${esc(r[1])}</h2>`;
+  let h=`<button class="volver" onclick="volver()">← Volver</button><h2>${chipRuta(ri)} ${esc(r[1])}</h2>`;
   if(r[3]===1){
     const dests=[...new Map(D.tranvia.filter(t=>t[0]===ri).map(t=>[t[1],t])).values()];
     for(const t of dests) h+=`<h3>→ ${esc(D.destinos[t[1]])} · por frecuencia</h3>`+
@@ -196,9 +230,9 @@ function abrirRuta(ri){
 
 /* ---------- Mapa OSM ---------- */
 let mapa={lat:28.29,lon:-16.55,z:10}, teselas=new Map(), cola=[], cargando=0, pinSel=null;
-function verEnMapa(pi){ const p=D.paradas[pi]; mapa={lat:p[1]/1e5,lon:p[2]/1e5,z:16}; pinSel=pi; pintarMapa(); }
+function verEnMapa(pi){ historial.push({vista,parada:paradaActual,ruta:rutaActual}); const p=D.paradas[pi]; mapa={lat:p[1]/1e5,lon:p[2]/1e5,z:16}; pinSel=pi; pestana='mapa'; pintarMapa(); }
 function pintarMapa(){
-  vista='mapa'; $('#titulo').textContent='Mapa';
+  vista='mapa'; if(pestana!=='mapa')pestana='mapa'; $('#titulo').textContent='Mapa';
   $('#contenido').innerHTML=`<div id="mapa"><canvas id="lienzo"></canvas>
     <div class="mapa-btns"><button onclick="zoomMapa(1)">+</button><button onclick="zoomMapa(-1)">−</button>
     <button onclick="miUbicacionMapa()">◎</button></div>
@@ -283,9 +317,26 @@ function iniciarMapa(){
 }
 
 /* ---------- Navegación / arranque ---------- */
+function aPestana(v){
+  if(v===pestana&&vista===v)return;
+  historial.push({vista,parada:paradaActual,ruta:rutaActual});
+  pestana=v;
+  ({inicio:pintarInicio,paradas:pintarParadas,mapa:pintarMapa,
+    favoritos:pintarFavoritos,avisos:pintarAvisos})[v]();
+  window.scrollTo(0,0);
+}
+function volver(){
+  const ant=historial.pop();
+  if(!ant){ pintarInicio(); return; }
+  if(ant.vista==='parada')return abrirParada(ant.parada,false);
+  if(ant.vista==='ruta')return abrirRuta(ant.ruta,false);
+  pestana=ant.vista;
+  ({inicio:pintarInicio,paradas:pintarParadas,mapa:pintarMapa,
+    favoritos:pintarFavoritos,avisos:pintarAvisos})[ant.vista]();
+}
 function pintarNav(){
   document.querySelectorAll('#nav button').forEach(b=>
-    b.classList.toggle('sel',b.dataset.v===vista||(vista==='parada'&&b.dataset.v==='inicio')||(vista==='ruta'&&b.dataset.v==='inicio')));
+    b.classList.toggle('sel',b.dataset.v===pestana));
 }
 async function arrancar(){
   try{ D=await (await fetch('datos/datos.json')).json(); }
@@ -293,7 +344,7 @@ async function arrancar(){
   D.patrones.forEach((p,pat)=>p[2].forEach((pi,pos)=>{
     if(!porParada.has(pi))porParada.set(pi,[]); porParada.get(pi).push([pat,pos]); }));
   pintarInicio(); programarAvisos();
-  setInterval(()=>{ if(vista==='inicio'&&!$('#buscar')?.value)pintarInicio(); },60000);
+  setInterval(()=>{ if(vista==='inicio')pintarInicio(); },60000);
   const esIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
   const instalada=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   if(esIOS&&!instalada) $('#instalar').hidden=false;

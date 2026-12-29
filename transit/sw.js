@@ -1,8 +1,9 @@
 'use strict';
 /* Canary Transit Web beta: caché de la app y los horarios para abrir sin conexión. */
-const CACHE = 'canary-transit-web-v1';
+const CACHE = 'canary-transit-web-v2';
 const ARCHIVOS = ['./', 'index.html', 'estilo.css', 'app.js', 'manifest.webmanifest',
-  'datos/datos.json', 'iconos/logo.svg', 'iconos/icono.svg',
+  'datos/datos.json', 'iconos/logo.png', 'iconos/icon-192.png', 'iconos/icon-512.png',
+  'iconos/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });

@@ -7,16 +7,16 @@
 <meta name="description" content="Horarios programados oficiales de TITSA y tranvía de Tenerife. Gratis, sin cuentas ni anuncios.">
 <meta name="theme-color" content="#04122E">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../logo.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Canary Transit">
-<link rel="icon" href="iconos/icono.svg">
+<link rel="icon" href="iconos/icon-192.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
-  <img src="iconos/logo.svg" alt="Canary Transit">
+  <img src="iconos/logo.png" alt="Canary Transit">
   <span class="beta">BETA</span>
 </header>
 <div id="instalar" hidden>
@@ -28,10 +28,12 @@
   Datos GTFS oficiales de TITSA y Metropolitano de Tenerife (Cabildo de Tenerife, CC-BY).
   Horario programado, no tiempo real. Hecha por Sergio · CanaryOS.
 </footer>
-<nav id="nav">
-  <button data-v="inicio" onclick="pintarInicio()">🏠<span>Inicio</span></button>
-  <button data-v="mapa" onclick="pintarMapa()">🗺️<span>Mapa</span></button>
-  <button data-v="avisos" onclick="pintarAvisos()">🔔<span>Avisos</span></button>
+<nav id="nav" aria-label="Pestañas como en Android">
+  <button data-v="inicio" onclick="aPestana('inicio')"><i>🏠</i><span>Inicio</span></button>
+  <button data-v="paradas" onclick="aPestana('paradas')"><i>📍</i><span>Paradas</span></button>
+  <button data-v="mapa" onclick="aPestana('mapa')"><i>🗺️</i><span>Mapa</span></button>
+  <button data-v="favoritos" onclick="aPestana('favoritos')"><i>⭐</i><span>Favoritos</span></button>
+  <button data-v="avisos" onclick="aPestana('avisos')"><i>🔔</i><span>Avisos</span></button>
 </nav>
 <script src="app.js"></script>
 </body>
